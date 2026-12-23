@@ -2,5 +2,8 @@ node_modules/
 package-lock.json
 frames/
 stills/
+kokoro/
+whisper/
+__pycache__/
 *.wav
 *.mp4
