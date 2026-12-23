@@ -1,0 +1,1 @@
+const {start,open,buf}=require('./srv.js'),fs=require('fs'); (async()=>{ const s=await start(); const [b,p]=await open(s,'thumb.html'); for(const v of process.argv.slice(2)){ fs.writeFileSync(`thumb_${v}.jpg`,buf(await p.evaluate(v=>window.make(v),v))); console.log(v); } await b.close(); s.close(); })();
