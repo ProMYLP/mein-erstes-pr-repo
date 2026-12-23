@@ -1,6 +1,6 @@
 # Geraeusche fuer die Story: alles selbst erzeugt, KEINE Musik. Zeiten kommen aus timing.json / shots.json
 import json, numpy as np, scipy.io.wavfile as wf
-from scipy.signal import butter, sosfilt, fftconvolve
+from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
 SR=48000; rs=np.random.default_rng(11); T_=json.load(open('timing.json')); L={l['id']:l for l in T_['lines']}; SH={s['id']:s['t'] for s in json.load(open('shots.json'))}; END=min(T_['end'],T_['lines'][-1]['t1']+.55); N=int(END*SR)
 w=lambda i,k=0: L[i]['words'][k][1]
 T=lambda d: np.arange(int(d*SR))/SR
@@ -53,6 +53,11 @@ def boing(): t=T(.38); return fade(swp(260+170*np.exp(-t/.09)*np.cos(2*np.pi*15*
 def creak(d=.55): t=T(d); f=210+130*np.sin(np.pi*t/d)+18*np.sin(2*np.pi*23*t); x=2*((np.cumsum(f)/SR)%1)-1; return fade(filt(x*(.5+.5*np.abs(np.sin(2*np.pi*31*t))),'band',[500,2600])*np.sin(np.pi*t/d)*.5,.02,.05)
 def buzz(d=.35): t=T(d); g=(rs.random(int(d*60)+1)>.4).repeat(SR//60)[:len(t)]; return fade(np.sign(np.sin(2*np.pi*100*t))*g*filt(noise(d),'band',[1500,6000])*.5+np.sin(2*np.pi*120*t)*g*.15,.002,.02)
 def drone(d,m=33): t=T(d); return fade(sum(np.sin(2*np.pi*nt(m)*r*t+p)*a for r,a,p in ((1,.6,0),(1.5,.3,1),(2.01,.25,2),(1.06,.35,.5)))*(.8+.2*np.sin(2*np.pi*.4*t)),.35,.4)
+def deess(v,lim=-10):        # zu scharfe S-Laute je Zeile auf lim dB unter die Stimme druecken
+    v=v.copy(); hp=butter(4,5000,btype='high',fs=SR,output='sos'); bp=butter(3,[900,4000],btype='band',fs=SR,output='sos'); rms=lambda x,n: np.sqrt(np.convolve((x**2).mean(1),np.ones(n)/n,'same'))+1e-7
+    for l in T_['lines']:
+        q=slice(max(0,int((l['t0']-.05)*SR)),min(len(v),int((l['t1']+.1)*SR))); x=v[q]; h=sosfiltfilt(hp,x,axis=0); g=np.minimum(1,rms(sosfiltfilt(bp,x,axis=0),480).max()*10**(lim/20)/rms(h,240)); g=np.convolve(np.pad(g,240,mode='edge'),np.ones(481)/481,'valid'); v[q]=x-h*(1-g)[:,None]
+    return v
 X,D,A=Bus(),Bus(),Bus()   # X: trocken, D: mit Raum, A: Umgebung
 # ---------- Umgebung: Tag (Voegel, Brunnen, Leute) / graue Welt (Wind) ----------
 z0=w('33'); g0=z0+.62; back=w('43')+.35; n=N+3*SR; t=np.arange(n)/SR
@@ -125,4 +130,4 @@ for i in range(15): X.add(w('42',8)+.12+i/17,tick(1500+300*rs.random()),.3,(rs.r
 pp(w('42',8)+1.05,12,.34)
 c=w('43'); [X.add(c+.05+(i/22)**.75*1.2,tick(1800+i*95),.18) for i in range(22)]; X.add(c-.1,riser(1.25,200,1500),.3); D.add(c+.35,shimmer(.8,84),.16); X.add(END-.42,whoosh(.42,True),.34)
 out=X.b+rev(D.b,1.9,.34)+A.b; out=out[:N]; k=int(.012*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out[:240]*=np.linspace(0,1,240)[:,None]
-wf.write('sfx.wav',SR,out.astype(np.float32)); r,v=wf.read('voice.wav'); v=v[:N]; v=np.pad(v,((0,N-len(v)),(0,0))); wf.write('voice_cut.wav',SR,v.astype(np.float32)); print('Laenge',round(END,2),'Spitze',round(float(abs(out).max()),2))
+wf.write('sfx.wav',SR,out.astype(np.float32)); r,v=wf.read('voice.wav'); v=v[:N]; v=np.pad(v,((0,N-len(v)),(0,0))); wf.write('voice_cut.wav',SR,deess(v).astype(np.float32)); print('Laenge',round(END,2),'Spitze',round(float(abs(out).max()),2))
