@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:900;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}@font-face{font-family:Caveat;font-weight:700;src:url(/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}</style><body style="margin:0"><canvas id="o"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; const q=new URLSearchParams(location.search), S=+(q.get('s')||1); for(const f of ['900 40px Poppins','800 40px Poppins','700 40px Caveat']) await document.fonts.load(f);
+const {story,overlay}=await import('./story.js'); const W=Math.round(1080*S),H=Math.round(1920*S);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap; r.toneMapping=THREE.NeutralToneMapping; r.toneMappingExposure=.95;
+const o=document.getElementById('o'); o.width=W; o.height=H; const g=o.getContext('2d'); const T=await (await fetch('/timing.json')).json(), E=await (await fetch('/env.json')).json();  const st=story(r,T,E,{S,W,H});
+window.frame=(t,plain)=>{ g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.filter='none'; st.draw(g,t); g.filter='none'; g.setTransform(S,0,0,S,0,0); if(!plain) overlay(g,t,T,st.info); return o.toDataURL('image/jpeg',.93); };
+window.info={B:1,END:T.end,shots:st.list}; window.ready=true;
+</script>
