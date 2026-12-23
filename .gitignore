@@ -7,3 +7,5 @@ whisper/
 __pycache__/
 *.wav
 *.mp4
+shots/
+hi/
