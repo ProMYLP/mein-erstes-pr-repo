@@ -1,0 +1,15 @@
+st/
+prev/
+frames/
+shots/
+cam/
+story.js
+*.jpg
+*.pkl
+*.npz
+*.wav
+*.txt
+*.log
+cache/
+node_modules/
+__pycache__/

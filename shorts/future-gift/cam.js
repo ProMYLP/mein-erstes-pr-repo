@@ -1,0 +1,6 @@
+// node cam.js liste.json  -> [[t,[p],[l],f],...] nach cam/00.jpg
+const { chromium } = require('playwright'); const http=require('http'),fs=require('fs'),path=require('path');
+const types={'.js':'text/javascript','.html':'text/html','.json':'application/json','.woff2':'font/woff2'};
+const srv=http.createServer((q,s)=>{ const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0])); if(!f.startsWith(__dirname)||!fs.existsSync(f)){ s.writeHead(404); return s.end(); } s.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(s); });
+(async()=>{ await new Promise(r=>srv.listen(0,'127.0.0.1',r)); const port=srv.address().port; const L=JSON.parse(fs.readFileSync(process.argv[2])); fs.rmSync('cam',{recursive:true,force:true}); fs.mkdirSync('cam'); let n=0;
+  await Promise.all([0,1,2].map(async()=>{ const br=await chromium.launch(); const p=await br.newPage(); await p.goto(`http://127.0.0.1:${port}/page.html?s=0.3`); await p.waitForFunction('window.ready',null,{timeout:60000}); while(n<L.length){ const i=n++, [t,a,b,f]=L[i]; const d=await p.evaluate(([t,a,b,f])=>{ globalThis.CAMO=a?[a,b,f]:null; return window.frame(t); },[t,a,b,f]); fs.writeFileSync(`cam/${String(i).padStart(2,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64')); } await br.close(); })); srv.close(); })();
