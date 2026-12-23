@@ -17,6 +17,8 @@ node look.js out 620 3 h4@.5      # single frames, here shot h4 in the middle
 node video.js 4 alle              # renders every shot into seg/, unchanged shots are skipped
 cd .. && python3 mix.py -stems && python3 mixcheck.py
 ./finish.sh winter.mp4            # joins the shots and adds the sound
+KLEIN=26 ./finish.sh small.mp4    # same, but encoded again with CRF 26 for a smaller file
+python3 tri.py check.jpg          # three frames of every finished shot, to look for mistakes
 python3 vcheck.py winter.mp4      # timestamps, decoding, black or frozen parts, loudness
 ```
 

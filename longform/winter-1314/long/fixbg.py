@@ -42,7 +42,7 @@ def shutter(im,q,n=4,dark=(74,50,38),lit=(118,80,56),bat=(.2,.8),seed=1,crack=No
 def orchard(): return shutter(load('orchard'),[(941.5,237.5),(1030,230.2),(1030,307),(943,308)],5,(126,92,62),(168,124,84),seed=2)
 def corner(): return shutter(load('corner'),[(660,110.5),(747,96.5),(747.5,222.5),(661.5,223.5)],5,(44,38,58),(66,54,70),seed=3,crack=((150,205,240),(1,2,3,4)))
 def pantry():
-    im=shutter(load('pantry'),[(41,-6),(157,-6),(161,55.5),(49,72)],6,(56,42,32),(92,66,48),bat=(.72,),seed=4); im=shutter(im,[(241,-6),(311,-6),(314,101),(247,116.5)],4,(54,40,32),(86,62,46),bat=(.3,.82),seed=5); return shutter(im,[(1004.5,-6),(1032,-6),(1032,110),(1005.5,109.5)],2,(50,38,32),(74,54,42),bat=(.3,.82),seed=6)
+    im=shutter(load('pantry'),[(41,-6),(157,-6),(161,55.5),(49,72)],6,(56,42,32),(92,66,48),bat=(.72,),seed=4); im=shutter(im,[(241,-6),(311,-6),(314,101),(247,116.5)],4,(54,40,32),(86,62,46),bat=(.3,.82),seed=5); im=shutter(im,[(751,-6),(841.5,-6),(842,53),(751.5,48)],4,(48,36,30),(72,53,41),bat=(.6,),seed=7); return shutter(im,[(1004.5,-6),(1032,-6),(1032,110),(1005.5,109.5)],2,(50,38,32),(74,54,42),bat=(.3,.82),seed=6)
 def winshut():      # Fenster aus winopen mit geschlossenen Laeden, dunkler Raum, Licht nur durch die Ritzen
     im=load('winopen'); A=np.asarray(im).astype(float); r=np.random.default_rng(8); H,W=A.shape[:2]; o=im.copy(); bl=lambda a,s: np.asarray(Image.fromarray(a.clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(s))).astype(float)
     g=A[332:432,160:214]; g=(g-bl(g,5)).clip(-11,11); g=np.concatenate([g,g[::-1]],0); g=np.concatenate([g,g[:,::-1]],1); G=np.tile(g,(H//g.shape[0]+1,W//g.shape[1]+1,1))[:H,:W]
@@ -72,6 +72,18 @@ def vs2(im=None):
     im=fill(im,[(666.5,241.5),(694.5,241.5),(694.5,255.5),(683,267),(673,276),(669,276)],hill,.5)
     for q in ([(683.5,240),(683,254),(685.5,263)],[(674,240),(677,254),(683,265)],[(690.6,240),(688,252),(687.5,261)],[(666.4,262),(670,268),(674,275)]): ink(im,q,.9,(60,54,54))
     ink(im,[(671.5,277),(682,267.4),(692,257.6),(696,256)],1.7); return im
+def bread(im,poly,c,g,seed):      # weisse Oberseite wird goldene Kruste mit Kreuzschnitt
+    A=np.asarray(im).astype(float); H,W=A.shape[:2]; m=np.asarray(mask(im.size,poly,.6)).astype(float)[...,None]/255; yy,xx=np.mgrid[0:H,0:W]; r=np.hypot((xx-c[0])/c[2],(yy-c[1])/c[3]).clip(0,1.1); R=np.random.default_rng(seed)
+    n=np.asarray(Image.fromarray(R.integers(0,255,(H,W),dtype=np.uint8)).filter(ImageFilter.GaussianBlur(7))).astype(float); n=((n-n.mean())/(n.std()+1e-6)).clip(-2,2)[...,None]; t=((r**2.4)[...,None]*.95+.09*n).clip(0,1); col=np.array((248,206,132.))*(1-t)+np.array((208,142,78.))*t
+    B=(A/np.array((252,250,242.))*col+R.normal(0,2.6,(H,W,1))).clip(0,255); im=Image.fromarray((A*(1-m)+B*m).astype(np.uint8)); L=[]
+    for sx in (1,-1):
+        u=np.linspace(-1,1,25); w=(1-u**2)**.8*c[3]*.115; bx,by=c[0]+u*g[0]*sx,c[1]+u*g[1]-(1-u**2)*3; L.append([(x+q*.35*sx,y-q) for x,y,q in zip(bx,by,w)]+[(x-q*.35*sx,y+q) for x,y,q in zip(bx[::-1],by[::-1],w[::-1])])
+    for q in L: ink(im,q+[q[0]],2.6,(58,32,18))
+    for q in L: im=Image.composite(Image.new('RGB',im.size,(255,238,200)),im,mask(im.size,q,.5))
+    for q,sx in zip(L,(1,-1)):
+        k=q[25:][::-1]; ink(im,[(x+.4*sx,y-1.6) for x,y in k[3:-3]],1.6,(232,190,128))
+        for i in (5,8,16,19): ink(im,[(q[i][0],q[i][1]+2.2),(k[i][0]+1.2*sx,k[i][1]-2.4)],.8,(206,154,96))
+    return im
 def feast():      # Kerze aus dem Bierkrug nehmen: Wand, Tischkante, Krugrand und Schaum neu
     im=load('feast'); A=np.asarray(im).astype(float); H,W=A.shape[:2]; med=lambda x0,y0,x1,y1: np.median(A[y0:y1,x0:x1].reshape(-1,3),0); T=A.copy()
     g=A[70:112,905:960]; g=(g-np.asarray(Image.fromarray(g.astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(float)).clip(-12,12); g=np.concatenate([g,g[::-1]],0); g=np.concatenate([g,g[:,::-1]],1); G=np.tile(g,(H//g.shape[0]+1,W//g.shape[1]+1,1))[:H,:W]
@@ -84,7 +96,9 @@ def feast():      # Kerze aus dem Bierkrug nehmen: Wand, Tischkante, Krugrand un
     im=fill(im,[(856.5,220),(866,220.5),(878,223),(890,227.4),(901,233.5),(898,235.4),(856.5,238)],ins,.5,n=4); im=fill(im,[(857,211.4),(866,211.6),(878,213.6),(890,218),(901.5,224.3),(901,233.4),(890,227.2),(878,222.8),(866,220.4),(857,220)],rim,.4,n=5)
     ink(im,[(854,211.3),(866,211.6),(878,213.6),(890,218),(902,224.6)],2.7); ink(im,[(853,220),(866,220.5),(878,222.9),(890,227.3),(901.5,233.8)],2.1)
     top=[(855,225.4),(859,223.6),(864,224.2),(868,228),(872,226),(878,226.4),(882,230.6),(887,229.4),(892,231.4),(896,235.6)]; im=fill(im,top+[(898,247),(899,262),(897,274),(850,274),(849,254),(853,238)],foam,.6,n=2.5); ink(im,top,1.9)
-    ink(im,[(872,236),(876,234.6),(880,237)],1.0,(120,104,92)); return im
+    ink(im,[(872,236),(876,234.6),(880,237)],1.0,(120,104,92))
+    im=bread(im,[(203,134),(206,122),(215,110),(231,96),(251,84.6),(275,77),(300,74.4),(325,75.4),(350,81.4),(373,92.4),(391,106.4),(403,122.6),(407,138),(405,151.5),(396,167.6),(381.5,181.4),(359,192.6),(331,199.2),(300,198.2),(285,193.8),(268,189.4),(262,184),(245,175),(228,168.6),(213,154.4),(204,143)],(305,136,102,62),(55,33),3)
+    return bread(im,[(75.6,232),(79,218),(87,204),(103,188),(127,174.6),(155,166),(184,163.4),(212,166.4),(238,175.4),(263,189.4),(281,206.6),(292,223.6),(296.4,239),(292,253),(277,269),(253,282.6),(227,292),(198,296.6),(170,293.8),(150,288.8),(130,280.8),(108,268.8),(90,254.8),(78,243.6)],(185,229,110,66),(64,38),5)
 def belltower():      # kleine Schornsteine im Dorf weg, Dachlinien schliessen
     im=load('belltower'); A=np.asarray(im).astype(float); med=lambda x0,y0,x1,y1: np.median(A[y0:y1,x0:x1].reshape(-1,3),0)
     sky,hill,roof=med(340,392,354,401),med(384,412,398,424),med(330,416,352,424); im=fill(im,[(354.5,389),(379,389),(379,406),(354.5,405)],sky,.5); im=fill(im,[(355.5,406.5),(379,407.5),(379,434),(375,430),(365,413.5),(355.5,412.5)],hill,.5); im=fill(im,[(355.5,414.6),(365,415.5),(376,432),(377,436),(362,436),(355.5,424)],roof,.5)
@@ -127,6 +141,37 @@ def flood():      # Schornsteine im Regendorf weg
     for q in ([(292,150),(281,178)],[(309,176),(299,203)]): ink(im,q,.9,(150,166,182))
     im=fill(im,[(533,243),(552,243),(552,256.4),(545,262.8),(538,263),(533,267)],hill,.6,n=4); im=fill(im,[(546,264),(552,258),(560,260),(556,272),(546,272)],roof,.6,n=4); ink(im,[(529,270.4),(535,266.4),(543,260.6),(550,257.4),(558,258.6)],1.9)
     im=fill(im,[(379,262),(386,262),(386,272),(379,272)],med(388,262,396,270),.5,n=4); ink(im,[(379,273),(388,272.6)],1.7); return im
-J=dict(winshut=winshut,flood=flood,well=well,yard_nov=yard_nov,village_rain=village_rain,grave=grave,belltower=belltower,feast=feast,vs2=vs2,orchard=orchard,corner=corner,pantry=pantry,field_rain=field_rain,field_may=lambda:field('field_may'),field_storm=lambda:field('field_storm'),meadow=meadow,hearth=hearth)
+def eggs():      # Glasfenster wird offene Fensteroeffnung (Kreuzstreben und Griff weg)
+    im=load('eggs'); im=clone(im,[(37,53),(59.5,53),(59.5,120),(37,120)],0,72,1.2); A=np.asarray(im).astype(float); R=np.random.default_rng(4); sm=lambda v,n:np.stack([np.convolve(np.pad(v[:,c],n,'edge'),np.ones(2*n+1)/(2*n+1),'valid') for c in range(3)],1)
+    hz=[y for y in range(0,249) if not 84<=y<=116]; L=sm(np.median(A[0:252,136:145],1),3); G=sm(np.median(A[0:252,176:185],1),3); u=np.linspace(0,1,27); u=(u*u*(3-2*u))[:,None]
+    for y in hz: A[y,147:174]=L[y]*(1-u)+G[y]*u
+    o=sm(np.median(A[74:82,60:248],0),2); q=sm(np.median(A[118:126,60:248],0),2)
+    for x in range(64,246):
+        w=np.linspace(0,1,33)[:,None]; A[84:117,x]=o[x-60]*(1-w)+q[x-60]*w
+    n=R.normal(0,2.2,A.shape[:2]+(1,)); B=np.asarray(im).astype(float); m=np.zeros(A.shape[:2],bool); m[0:249,147:174]=1; m[84:117,64:246]=1; A=np.where(m[...,None],A+n,B); im=Image.fromarray(A.clip(0,255).astype(np.uint8))
+    lit=tuple(np.median(np.asarray(im)[60:80,234:241].reshape(-1,3),0)); im=fill(im,[(232.6,82),(243,82),(244,147),(233.4,131)],lit,.6,n=3); M=lambda x0,y0,x1,y1:tuple(np.median(np.asarray(im)[y0:y1,x0:x1].reshape(-1,3),0)); ye,gr,lf=M(176,176,188,194),M(178,224,196,236),M(136,212,145,222)
+    im=fill(im,[(130,247.4),(136,226),(142,212),(147,204),(176,204),(176,244.4)],lf,1.2,n=3); im=fill(im,[(142.4,184),(144,175),(148.4,168.8),(155,165.4),(163,165.8),(169,169.6),(172.6,167.8),(176.5,166),(176.5,214),(163,220),(150,206),(146.4,197),(143.6,191)],ye,.6,n=3); im=fill(im,[(177,213),(170,215.6),(164.6,221),(161,229),(158,238),(156,246.6),(177,244)],gr,.9,n=3)
+    ink(im,[(146.6,196.6),(143.4,190.6),(142.2,184),(143.8,175.4),(148.4,168.8),(155,165.4),(163,165.8),(169,169.6)],1.0,(196,184,142)); ink(im,[(169,169.6),(172.6,167.6),(176,166)],1.0,(196,184,142)); ink(im,[(146.6,203.6),(152,205.4),(156.5,209.6)],1.0,(196,184,142)); im=fill(im,[(146,247),(175,244.4),(175,246.6),(146,249.6)],lit,.4,n=2); im=fill(im,[(146,250.6),(175,247.6),(175,256),(146,258)],tuple(np.median(np.asarray(im)[258:263,120:140].reshape(-1,3),0)),.5,n=3)
+    im=fill(im,[(225.5,82),(230.4,82),(231,119),(225.5,119)],M(216,92,224,108),.5,n=2.2); im=fill(im,[(62.7,82),(67,82),(67,120),(62.9,120)],M(69,92,76,108),.5,n=2.2)
+    for q,w in (([(61.7,82),(61.9,118)],1.9),([(230.6,80),(231.2,120)],1.4),([(243.5,80),(244.2,120)],1.5),([(144,246.6),(160,245.2),(176,243.4)],1.4),([(144,250.8),(160,249.2),(176,246.8)],1.7)): ink(im,q,w)
+    return im
+def emptyseat():      # Glasfenster wird offene Fensteroeffnung in den Wintermorgen
+    im=load('emptyseat'); A=np.asarray(im).astype(float); R=np.random.default_rng(6); sm=lambda v,n:np.stack([np.convolve(np.pad(v[:,c],n,'edge'),np.ones(2*n+1)/(2*n+1),'valid') for c in range(3)],1)
+    L=np.median(A[0:200,137:147],1); G=np.median(A[0:200,186:196],1); up=lambda v,a,b:np.concatenate([np.repeat(v[max(0,a-2):a].mean(0)[None],0,0),v],0)
+    for v,a,b in ((L,13,46),(G,20,52)): w=np.linspace(0,1,b-a)[:,None]; v[a:b]=np.median(v[max(0,a-9):a-1],0)*(1-w)+np.median(v[b+1:b+9],0)*w
+    L,G=sm(L,4),sm(G,4); m=np.zeros(A.shape[:2],bool)
+    for y in range(0,197):
+        a,b=int(150+y*.045),int(179+y*.03); u=np.linspace(0,1,b-a); u=(u*u*(3-2*u))[:,None]; A[y,a:b]=L[y]*(1-u)+G[y]*u; m[y,a:b]=1
+    o=sm(np.median(np.concatenate([A[1:6,66:150],A[2:7,66:150]]),0),3); o2=sm(np.median(A[8:15,176:252],0),3); q=sm(np.median(A[56:64,66:252],0),3)
+    top=np.concatenate([o,np.linspace(o[-1],o2[0],26),o2],0)
+    for x in range(68,252): w=np.linspace(0,1,48)[:,None]; A[8:56,x]=top[x-66]*(1-w)+q[x-66]*w; m[8:56,x]=1
+    A=np.where(m[...,None],A+R.normal(0,2.6,A.shape[:2]+(1,)),A); im=Image.fromarray(A.clip(0,255).astype(np.uint8)); M=lambda x0,y0,x1,y1:tuple(np.median(np.asarray(im)[y0:y1,x0:x1].reshape(-1,3),0))
+    im=fill(im,[(249.2,18),(259,20),(261,62),(251.8,62)],M(253,90,257,120),.5,n=3); im=fill(im,[(66.6,5),(73,5),(74.5,58),(68.4,58)],M(76,14,86,50),.6,n=2.6); im=fill(im,[(242,5),(248.8,5),(251.2,58),(243.5,58)],M(228,14,240,50),.6,n=2.6)
+    B=np.asarray(im).astype(float); ys=np.arange(183,209.); l=np.median(B[180:212,142:149],1); g=np.median(B[180:212,188:194],1); f=lambda v,y:np.stack([np.interp(y,np.arange(180,212.),v[:,c]) for c in range(3)],1)
+    for x in range(148,189): t=(x-148)/40.; B[183:209,x]=f(l,ys+2*t)*(1-t)+f(g,ys-2*(1-t))*t+R.normal(0,2.4,(26,1))
+    im=Image.fromarray(B.clip(0,255).astype(np.uint8))
+    for q,w in (([(65.8,6),(66.6,30),(67.8,46)],2.2),([(248.3,2),(250,40),(251.6,64)],1.8),([(256.6,14),(258,40),(259.4,64)],1.3)): ink(im,q,w)
+    return im
+J=dict(emptyseat=emptyseat,eggs=eggs,winshut=winshut,flood=flood,well=well,yard_nov=yard_nov,village_rain=village_rain,grave=grave,belltower=belltower,feast=feast,vs2=vs2,orchard=orchard,corner=corner,pantry=pantry,field_rain=field_rain,field_may=lambda:field('field_may'),field_storm=lambda:field('field_storm'),meadow=meadow,hearth=hearth)
 for n in (sys.argv[1:] or J):
     if n=='winshut' or os.path.exists(P+f'bg/{n}.png'): J[n]().save(P+f'bgfix/{n}.png'); print(n,'ausgebessert')
