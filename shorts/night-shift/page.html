@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="o"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { build,B,END } from './scene.js'; import { overlay,setLines } from './overlay.js';
+const q=new URLSearchParams(location.search), S=+(q.get('s')||1); const W=1080*S,H=1920*S;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap; r.toneMapping=THREE.NeutralToneMapping; r.toneMappingExposure=.92;
+const o=document.getElementById('o'); o.width=W; o.height=H; const g=o.getContext('2d'); const st=build(r);
+if(q.get('lines')) setLines(await (await fetch(q.get('lines'))).json());
+await document.fonts.load('900 100px Inter'); await document.fonts.load('italic 900 100px Inter');
+window.frame=(t,plain)=>{ const sc=st.update(t); r.render(sc,st.cam); g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.drawImage(r.domElement,0,0); g.setTransform(S,0,0,S,0,0); if(!plain) overlay(g,t); return o.toDataURL('image/jpeg',.94); };
+window.info={B,END}; window.ready=true;
+</script>
