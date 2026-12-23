@@ -1,7 +1,7 @@
 # Geraeusche fuer die Story: alles selbst erzeugt, KEINE Musik. Zeiten kommen aus timing.json / shots.json
 import json, numpy as np, scipy.io.wavfile as wf
 from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
-SR=48000; rs=np.random.default_rng(11); T_=json.load(open('timing.json')); L={l['id']:l for l in T_['lines']}; SH={s['id']:s['t'] for s in json.load(open('shots.json'))}; END=min(T_['end'],T_['lines'][-1]['t1']+.55); N=int(END*SR)
+SR=48000; rs=np.random.default_rng(11); T_=json.load(open('timing.json')); L={l['id']:l for l in T_['lines']}; SH={s['id']:s['t'] for s in json.load(open('shots.json'))}; END=min(T_['end'],T_['lines'][-1]['t1']+1.7); N=int(END*SR)
 w=lambda i,k=0: L[i]['words'][k][1]
 T=lambda d: np.arange(int(d*SR))/SR
 filt=lambda x,k,f,o=2: sosfilt(butter(o,f,btype=k,fs=SR,output='sos'),x)
@@ -60,7 +60,7 @@ def deess(v,lim=-10):        # zu scharfe S-Laute je Zeile auf lim dB unter die 
     return v
 X,D,A=Bus(),Bus(),Bus()   # X: trocken, D: mit Raum, A: Umgebung
 # ---------- Umgebung: Tag (Voegel, Brunnen, Leute) / graue Welt (Wind) ----------
-z0=w('33'); g0=z0+.62; back=w('43')+.35; n=N+3*SR; t=np.arange(n)/SR
+z0=w('33'); g0=z0+.62; back=SH['43']+.3; n=N+3*SR; t=np.arange(n)/SR
 g=np.interp(t,[0,.02,w('17',4)-.05,w('17',4)+.2,w('18')-.1,w('18')+.3,w('27',2),w('29')-.1,w('29')+.4,z0-.05,z0,back,back+.4,END],[1,1,1,.45,.45,1,.8,.8,.35,.12,0,0,1,1])
 wat=np.stack([filt(rs.standard_normal(n),'band',[700,5200]) for _ in (0,1)],1)*(.8+.2*np.sin(2*np.pi*.31*t))[:,None]; mur=np.stack([filt(rs.standard_normal(n),'band',[180,900]) for _ in (0,1)],1)*(.7+.3*np.sin(2*np.pi*.9*t)*np.sin(2*np.pi*.37*t))[:,None]
 A.b+=(wat*.011+mur*.014)*g[:,None]
@@ -128,6 +128,10 @@ pp(w('42',3),9,.36); D.add(w('42',3),ting(93),.14); D.add(w('42',7),shimmer(.8,8
 pp(w('42',8),0,.4)
 for i in range(15): X.add(w('42',8)+.12+i/17,tick(1500+300*rs.random()),.3,(rs.random()-.5)*.4)
 pp(w('42',8)+1.05,12,.34)
-c=w('43'); [X.add(c+.05+(i/22)**.75*1.2,tick(1800+i*95),.18) for i in range(22)]; X.add(c-.1,riser(1.25,200,1500),.3); D.add(c+.35,shimmer(.8,84),.16); X.add(END-.42,whoosh(.42,True),.34)
-out=X.b+rev(D.b,1.9,.34)+A.b; out=out[:N]; k=int(.012*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out[:240]*=np.linspace(0,1,240)[:,None]
+# Schluss: Farben kommen zurueck, alle feiern, die Zahl steigt auf 4013 (eins mehr als der Buergermeister)
+c=SH['43']; e=SH['43.4']; X.add(c-.15,riser(.6,220,1300),.3); D.add(c+.4,impact(1.6,52,.15),.34); [D.add(c+.4+i*.05,bell(m,1.9),.17) for i,m in enumerate((60,67,72,76,79))]; D.add(c+.42,shimmer(1.6,84),.24)
+X.add(e-.12,whoosh(.3,True),.14); X.add(e,pop(300,700,.12),.22)
+[X.add(e+(i/24)**1.5*1.1,tick(1700+i*95),.17) for i in range(24)]; D.add(e+1.1,bell(84,1.6),.24); D.add(e+1.1,bell(88,1.6),.16); D.add(e+1.1,ting(96),.18); D.add(e+1.12,shimmer(.9,88),.14)
+for i in range(4): D.add(c+.5+i*.55+rs.random()*.2,bird(),.09,rs.random()*1.4-.7)
+out=X.b+rev(D.b,1.9,.34)+A.b; out=out[:N]; k=int(.45*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out[:240]*=np.linspace(0,1,240)[:,None]
 wf.write('sfx.wav',SR,out.astype(np.float32)); r,v=wf.read('voice.wav'); v=v[:N]; v=np.pad(v,((0,N-len(v)),(0,0))); wf.write('voice_cut.wav',SR,deess(v).astype(np.float32)); print('Laenge',round(END,2),'Spitze',round(float(abs(out).max()),2))

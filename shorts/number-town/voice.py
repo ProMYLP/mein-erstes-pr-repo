@@ -13,7 +13,7 @@ L=[('1',N,"In this town, everyone has a number above their head.",1.08,.05),('2'
 ('29',N,"Eleven.",.95,.4),('29b',N,"Ten.",.95,.32),('29c',N,"Nine.",.95,.32),('30',N,"I ran home. My mom opened the door.",1.1,.2),('30b',MO,"Can I help you, sweetie?",.96,.15),('31',N,"Leo walked right past me.",1.02,.4),('32',N,"Three.",.9,.4),('32b',N,"Two.",.9,.36),('32c',N,"One.",.9,.4),('33',N,"Zero.",.85,.55),
 ('34',N,"Everyone was gone. No voices. No colors.",.95,1.1),('35',N,"And on the bench, sat Walter.",.95,.35),('36',N,"Behind him stood everyone from the notebook.",1.0,.3),('37',WA,"There's only one way back. Someone out there has to remember you.",.92,.4),
 ('38',N,"But who? Everyone had forgotten us.",1.0,.3),('39',N,"Then, my number moved.",.96,.4),('39b',N,"One.",.9,.35),('40',N,"Somebody still remembers me.",.96,.35),('41',N,"It's you.",.85,.45),
-('42',N,"My name is Milo. His name is Walter. Write it down. Please.",.98,.35),('43',N,"Because...",.9,.2)]
+('42',N,"My name is Milo. His name is Walter. Write it down. Please.",.98,.35),('43',N,"Then we can all come home.",.84,.4)]
 gb=EspeakBackend('en-gb',preserve_punctuation=True,with_stress=True); us=tts._g
 sos=lambda k,f,o=2: butter(o,f,btype=k,fs=SR,output='sos')
 def tone(x,warm=False):
@@ -38,7 +38,7 @@ t=0; parts=[]; T=[]
 for i,v,s,sp,gap in L:
     tts._g=gb if v[0]=='b' else us; w=trim(say(s,v,sp),th=.006,pad=.02); t+=gap; W=onsets(w,s); x=tone(resample_poly(w,2,1).astype(float),v==WA)
     T.append(dict(id=i,who={N:'milo',BK:'baker',LE:'leo',MO:'mom',WA:'walter'}[v],t0=round(t,3),t1=round(t+len(w)/24000,3),words=[[a,round(t+o,3)] for a,o in W])); parts.append((t,x,v)); t+=len(w)/24000
-END=t+1.1; tot=np.zeros((int(END*SR)+SR,2)); rng=np.random.default_rng(2)
+END=t+1.7; tot=np.zeros((int(END*SR)+SR,2)); rng=np.random.default_rng(2)
 def verb(x,wet,d): n=int(d*SR); q=np.arange(n)/SR; o=np.stack([x,x],1); o=np.vstack([o,np.zeros((n,2))]); 
 def verb(x,wet,d):
     n=int(d*SR); q=np.arange(n)/SR; o=np.zeros((len(x)+n,2)); o[:len(x)]+=x[:,None]
