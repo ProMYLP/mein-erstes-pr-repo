@@ -22,3 +22,13 @@ for a in range(0,N-30,5):
             elif abs(q-e[-1])>TH: up=not up; e.append(q); n+=1
     if n>6: fl[at(a)]=max(n,fl.get(at(a),0))
 print('Flackern (>3 Blitze je s):',fl)
+
+def lauf(ok,n):      # zusammenhaengende Stuecke von mindestens n Bildern
+    o=[]; a=None
+    for i,k in enumerate(list(ok)+[False]):
+        if k and a is None: a=i
+        elif not k and a is not None:
+            if i-a>=n: o.append((at(a),round(a/30,2),round((i-a)/30,2)))
+            a=None
+    return o
+print('Bilder gelesen:',sum(len(b) for _,b in B),'von mindestens',N); print('schwarz (ab 0.3 s):',lauf(X.max((1,2))<.06,9)); print('eingefroren (ab 0.8 s):',lauf(D<.00002,24))

@@ -24,6 +24,7 @@ python3 finalasr.py               # speech recognition on the finished mix
 python3 vcheck.py ice-age.mp4     # timestamps, decoding, black or frozen parts, loudness
 python3 finalsheet.py ice-age.mp4 check   # one picture per shot out of the finished video
 python3 spruenge.py ice-age.mp4   # single wrong frames, jumps inside shots, flicker (more than 3 flashes per second)
+bash ersetze.sh ice-age.mp4 l5     # swap one changed scene in the finished film without encoding everything again
 ```
 
 `timing.json`, `shots.json`, `map.json` and `globus.json` are included, so the figures can be drawn without the voice models. Missing paintings show up as plain areas.
