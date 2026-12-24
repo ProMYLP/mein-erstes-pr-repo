@@ -1,0 +1,88 @@
+# Freesound recordings used in the mix, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+30934 mud of jungle footsteps by paul.wav https://freesound.org/s/30934/
+53760 rujido dos.wav https://freesound.org/s/53760/
+102106 072510_crowd_cheer_01.wav https://freesound.org/s/102106/
+108519 Fast Snore .wav https://freesound.org/s/108519/
+118965 Dog Sniffing.wav https://freesound.org/s/118965/
+118967 Dog Whine 2.wav https://freesound.org/s/118967/
+140776 Grass sounds https://freesound.org/s/140776/
+157163 Man Sniffling https://freesound.org/s/157163/
+157812 DSLR Camera Click https://freesound.org/s/157812/
+164482 Cricket 1.wav https://freesound.org/s/164482/
+166157 Scream_male.wav https://freesound.org/s/166157/
+208031 Chihuahua Whines https://freesound.org/s/208031/
+233130 Cow - Moo 1 - 96kHz.wav https://freesound.org/s/233130/
+233146 Cow - Moan 2 - 96kHz.wav https://freesound.org/s/233146/
+233147 Pig - Snort 1 - 96kHz.wav https://freesound.org/s/233147/
+240139 Yawn (Male) https://freesound.org/s/240139/
+240372 baby cry.mp3 https://freesound.org/s/240372/
+243661 Plor directe.wav https://freesound.org/s/243661/
+245683 The Sea 01.aif https://freesound.org/s/245683/
+249806 Dripping Water.wav https://freesound.org/s/249806/
+252239 long yawn2.wav https://freesound.org/s/252239/
+256128 TaDa!.aif https://freesound.org/s/256128/
+262635 Ice Crack 1 https://freesound.org/s/262635/
+262699 Walking on Snow https://freesound.org/s/262699/
+264154 creak8.wav https://freesound.org/s/264154/
+317538 Small Dog barks https://freesound.org/s/317538/
+319206 Dry Grass Crunch.wav https://freesound.org/s/319206/
+324895 Crowd gasp.wav https://freesound.org/s/324895/
+329744 Ice break https://freesound.org/s/329744/
+337736 Needle Drop 2 https://freesound.org/s/337736/
+344407 Male Gasp 1.wav https://freesound.org/s/344407/
+346663 Baby Cry.wav https://freesound.org/s/346663/
+346692 Body fall_04.wav https://freesound.org/s/346692/
+350417 Rhinoceros Trumpet Expressive 1 https://freesound.org/s/350417/
+350419 Rhinoceros Trumpet Sudden https://freesound.org/s/350419/
+350421 Rhinoceros Trumpet Joyful https://freesound.org/s/350421/
+352391 NPX Breath and Spit %22puh%22.wav https://freesound.org/s/352391/
+360942 splat.ogg https://freesound.org/s/360942/
+361030 splat2.ogg https://freesound.org/s/361030/
+386224 Wood - Chopping 1 snappy https://freesound.org/s/386224/
+386440 Water splash & drops 2 https://freesound.org/s/386440/
+387225 Rainy Woods Ambience.wav https://freesound.org/s/387225/
+387927 Pencil Drawing on Paper - Closer Aspect https://freesound.org/s/387927/
+387957 Metal sound 9 (knife unsheathed) https://freesound.org/s/387957/
+389654 Eating; chewy; close.wav https://freesound.org/s/389654/
+390852 DogPlaySnarls02.wav https://freesound.org/s/390852/
+392235 Horse Galopp Race Pferderennen 01 .mp3 https://freesound.org/s/392235/
+392237 Horse Galopp Race Pferderennen 02 .mp3 https://freesound.org/s/392237/
+392668 Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac https://freesound.org/s/392668/
+393003 Tormenta de nieve.wav https://freesound.org/s/393003/
+393769 baby cry.wav https://freesound.org/s/393769/
+395564 Running in forest/grass.MP3 https://freesound.org/s/395564/
+397236 Horse Snort.wav https://freesound.org/s/397236/
+397434 Crowd Cheer https://freesound.org/s/397434/
+398430 Wolf howl https://freesound.org/s/398430/
+399089 3 people laughing together.mp3 https://freesound.org/s/399089/
+399762 Burp 19 https://freesound.org/s/399762/
+402402 splatter.wav https://freesound.org/s/402402/
+403057 hooray.wav https://freesound.org/s/403057/
+405755 sizzle2-water-into-hot-pan.wav https://freesound.org/s/405755/
+406274 hit - wooden 08.wav https://freesound.org/s/406274/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+407013 Wind_Arctic_Storm_Breeze-001.wav https://freesound.org/s/407013/
+407839 coughing https://freesound.org/s/407839/
+410343 Roar.wav https://freesound.org/s/410343/
+410493 Cough Cof Cof Cof https://freesound.org/s/410493/
+413204 Clean Trumpet Fanfare with Wobble.mp3 https://freesound.org/s/413204/
+415892 pilaf is boiling in cauldron 2 https://freesound.org/s/415892/
+415893 pilaf is boiling in cauldron 1 https://freesound.org/s/415893/
+416288 Empty Beer Bottles Clinking, Clanking.wav https://freesound.org/s/416288/
+416703 Laugh Group of Children.wav https://freesound.org/s/416703/
+418274 Fire_Wood_Crackle_Dry.WAV https://freesound.org/s/418274/
+418853 clean wet gulps.wav https://freesound.org/s/418853/
+419783 05 - Snore male.wav https://freesound.org/s/419783/
+420220 37 - 11 Water drops - Short.WAV https://freesound.org/s/420220/
+420716 ship horn very close https://freesound.org/s/420716/
+421168 crowd.wav https://freesound.org/s/421168/
+422756 Footsteps_Stone_2.wav https://freesound.org/s/422756/
+422856 Footsteps_Cave_01.wav https://freesound.org/s/422856/
+426259 Keyboard Clicking.m4a https://freesound.org/s/426259/
+427085 Forest Birds singing https://freesound.org/s/427085/
+429124 26-Roar.wav https://freesound.org/s/429124/
+429148 23-TakingKnifeOut.wav https://freesound.org/s/429148/
+429181 Ambience : Nature South of France - 2 https://freesound.org/s/429181/
+432996 Male Snore 2.wav https://freesound.org/s/432996/
+433721 Cheers!.wav https://freesound.org/s/433721/
+434108 8 year old boy laughing mix https://freesound.org/s/434108/
