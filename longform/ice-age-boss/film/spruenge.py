@@ -1,7 +1,7 @@
 # spruenge.py <video> : einzelne falsche Bilder (Blitzer), unerwartete Schnitte, Flackern. Vergleich mit den Szenenanfaengen.
 import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys,json,subprocess,numpy as np; from concurrent.futures import ThreadPoolExecutor as TP
-P=ROOT+'/film/'; v=sys.argv[1]; I=json.load(open(P+'web/shots.json')); N=I[-1]['f1']; W,H=96,54; K=4; part=-(-N//K)
+P=ROOT+'/film/'; v=sys.argv[1]; TH=float(sys.argv[2]) if len(sys.argv)>2 else .05; I=json.load(open(P+'web/shots.json')); N=I[-1]['f1']; W,H=96,54; K=4; part=-(-N//K)
 def dec(k):
     a=max(0,k*part-2); n=min(N,(k+1)*part+2)-a; r=subprocess.run(['ffmpeg','-v','error','-ss',f'{a/30+.001:.4f}' if a else '0','-i',v,'-frames:v',str(n),'-an','-vf',f'scale={W}:{H}:flags=area,format=gray','-f','rawvideo','-threads','1','-'],capture_output=True).stdout
     return a,np.frombuffer(r,np.uint8).reshape(-1,H,W).astype(np.float32)/255
@@ -16,9 +16,9 @@ m=(X**2.2).mean((1,2)); fl={}
 for a in range(0,N-30,5):
     y=m[a:a+31]; e=[y[0]]; n=0; up=None
     for q in y[1:]:
-        if up is None and abs(q-e[-1])>.05: up=q>e[-1]; e.append(q); n+=1
+        if up is None and abs(q-e[-1])>TH: up=q>e[-1]; e.append(q); n+=1
         elif up is not None:
             if (q>e[-1])==up: e[-1]=q
-            elif abs(q-e[-1])>.05: up=not up; e.append(q); n+=1
+            elif abs(q-e[-1])>TH: up=not up; e.append(q); n+=1
     if n>6: fl[at(a)]=max(n,fl.get(at(a),0))
 print('Flackern (>3 Blitze je s):',fl)
