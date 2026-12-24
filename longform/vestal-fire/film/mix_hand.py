@@ -1,0 +1,2 @@
+# Einstellungen mit eigenen Klaengen: hier kein automatisches Aufspring-Geraeusch
+HAND=set('h2 h2:12 h3 h4 h4:1 h6 h8:17 h9:17 a2 a3 a5 a6 a7:13 a7:24 a9 a10 a14 a15 b1:5 b2 b2:3 b3:22 b4:14 b6:10 b7 b8 c1 c5:4 c7:17 c8:10 d1 d2:9 d4:13 d5:16 d6 d8 d10 d11 e8 f1 f2 f3:23 f3:38 f4 f5 f5:8 g2 g2:9 g5 g5:14 g7 g10:9 g12 g14 i2:17 i3 i6 i8 i8:8 i9 i11:17 i13 i14:3 i15 k1 k2 l1:10 l1:17 l1:19 l1:21 l1:26 l4 l5 l9 l9:16 l10 l13:18'.split()); LEISE={'e11:8':-3,'e11':-2,'k5':-6,'k9':-5,'l2':-2,'g8':-3,'g10':-4,'l6:15':-2,'b8:14':-3,'e13':-5,'f8':-4,'k3':-1}
