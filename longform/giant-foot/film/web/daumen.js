@@ -1,0 +1,4 @@
+// Vorschaubild aus der eigenen Szene (gleicher Fuss wie im Film): node daumen.js <ziel.png>
+const {start,open,buf}=require('./srv.js'),fs=require('fs'); (async()=>{ const s=await start(); const [b,p]=await open(s,'page.html?f=1&noload=1'); const u=await p.evaluate(async()=>{ const E=await import('./engine.js'), H=await import('./hilf_f.js'); const {P,inRaum,bgdraw,O}=H; await E.load(['v_kracht']); H.G.t=1.3; H.G.boil=3;
+ const o=document.createElement('canvas'); o.width=1920; o.height=1080; const c=o.getContext('2d'); const KRA=[[560,60],[640,122],[752,62],[818,86],[846,64],[916,82],[1000,32],[1120,60],[1262,86],[1360,92],[1420,60]];
+ c.save(); c.translate(960,560); c.scale(1.06,1.06); c.translate(-960,-545); bgdraw(c,'v_kracht'); inRaum(c,KRA,[],()=>P.fuss(c,{x:985,y:1040,s:1.24,len:1500,dreck:1,schaum:0})); c.restore(); return o.toDataURL('image/png'); }); fs.writeFileSync(process.argv[2],buf(u)); await b.close(); s.close(); console.log('ok'); })();

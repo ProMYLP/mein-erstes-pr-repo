@@ -1,6 +1,6 @@
 # Gemalte Vollbilder fuer Film 3 (Yao Bikuni).  voll.py [name:seed ...]
 import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import sys; sys.path.insert(0,ROOT+'/ideen'); from vs_p import S
+import sys; S=', colorful 2D anime cartoon illustration, thick clean black outlines, smooth cel shading, bright saturated colors, big exaggerated facial expressions, funny and slightly spooky, family friendly, crisp details, no text, no letters, no watermark'
 MOM="young Japanese nun, twenty years old, with a white nun hood, long straight black hair, turquoise eyes and a modest dark blue robe"
 BUB="little five year old Japanese boy with short black hair and a red knitted sweater"
 ACHT="little eight year old Japanese boy with short black hair and red striped pyjamas"

@@ -1,6 +1,6 @@
 # Gemalte "Fotos aus dem Familienalbum" fuer den Eiszapfen-Film
 import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import sys; sys.path.insert(0,ROOT+'/ideen'); from vs_p import S
+import sys; S=', colorful 2D anime cartoon illustration, thick clean black outlines, smooth cel shading, bright saturated colors, big exaggerated facial expressions, funny and slightly spooky, family friendly, crisp details, no text, no letters, no watermark'
 MOM="pale blue icy woman with very long black hair full of small icicles, white kimono, glowing light blue eyes and a wide creepy friendly smile"
 BOY="little boy with messy dark hair in a red hoodie"; OMA="old grandmother with a grey hair bun, round glasses and a pink knitted cardigan"; DAD="man with short dark hair and a short dark beard"
 Q=dict(

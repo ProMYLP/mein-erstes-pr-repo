@@ -1,0 +1,98 @@
+# Freesound recordings used in the mix, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+55025 hypnotic_motor_ferry_sea.wav https://freesound.org/s/55025/
+102106 072510_crowd_cheer_01.wav https://freesound.org/s/102106/
+104008 Wood_Scraping_Close_1.aif https://freesound.org/s/104008/
+119917 Ice Cubes Dropped in a Glass.aif https://freesound.org/s/119917/
+125956 Door creak 2.wav https://freesound.org/s/125956/
+131879 Coffe Cup.wav https://freesound.org/s/131879/
+144468 Brushing of the Teeth.wav https://freesound.org/s/144468/
+148949 Squeak_window_1.wav https://freesound.org/s/148949/
+166157 Scream_male.wav https://freesound.org/s/166157/
+166710 seagull 2 fx.wav https://freesound.org/s/166710/
+169628 Male voice screaming loudly https://freesound.org/s/169628/
+174892 110717_02 (3) seagull.wav https://freesound.org/s/174892/
+176542 shutter_01_edit.aif https://freesound.org/s/176542/
+188204 Wooden chair, slide scrape on wood floor.wav https://freesound.org/s/188204/
+190894 children1.mp3 https://freesound.org/s/190894/
+209578 Cash Register Purchase https://freesound.org/s/209578/
+212143 SPLASH (by blaukreuz) https://freesound.org/s/212143/
+232472 surprised gasps.wav https://freesound.org/s/232472/
+233127 Cow - Moo 4 - 96kHz.wav https://freesound.org/s/233127/
+233133 Cow - Moo 6 - 96kHz.wav https://freesound.org/s/233133/
+233134 Cow - Moo 5 - 96kHz.wav https://freesound.org/s/233134/
+233146 Cow - Moan 2 - 96kHz.wav https://freesound.org/s/233146/
+262699 Walking on Snow  https://freesound.org/s/262699/
+315758 Fire Truck Siren https://freesound.org/s/315758/
+320139 Drink Sip and Swallow https://freesound.org/s/320139/
+325254 Ding 2 https://freesound.org/s/325254/
+331449 Dog Sniffing (Near Distance) https://freesound.org/s/331449/
+340962 Children cheering at parade https://freesound.org/s/340962/
+341509 Sound inside school.wav https://freesound.org/s/341509/
+343411 Crying Male https://freesound.org/s/343411/
+343991 giggle8.wav https://freesound.org/s/343991/
+346663 Baby Cry.wav https://freesound.org/s/346663/
+350425 Stampede https://freesound.org/s/350425/
+351170 quick giggle.wav https://freesound.org/s/351170/
+351304 Cha Ching.wav https://freesound.org/s/351304/
+354103 few small branches snapping, close up, high frequency,H6.wav https://freesound.org/s/354103/
+360942 splat.ogg https://freesound.org/s/360942/
+361030 splat2.ogg https://freesound.org/s/361030/
+361172 Crowd on Stairs.wav https://freesound.org/s/361172/
+364806 Japan_Matsudo_Bicycle_Bell_2.wav https://freesound.org/s/364806/
+365519 Picking up a tea mug.mp3 https://freesound.org/s/365519/
+368388 Female sobbing https://freesound.org/s/368388/
+378317 pouring bucket https://freesound.org/s/378317/
+379407 12pop.wav https://freesound.org/s/379407/
+380273 Ice Cubes Drop Glass 04.wav https://freesound.org/s/380273/
+382644 Brushing Teeth Toothbrush.wav https://freesound.org/s/382644/
+384213 Woman scream.wav https://freesound.org/s/384213/
+387225 Rainy Woods Ambience.wav https://freesound.org/s/387225/
+387927 Pencil Drawing on Paper - Closer Aspect https://freesound.org/s/387927/
+388014 bucket sloshing.mp3 https://freesound.org/s/388014/
+388518 SlippersOnWoodenFloor.wav https://freesound.org/s/388518/
+389604 tele_Ring.wav https://freesound.org/s/389604/
+389655 Eating cereal; close.wav https://freesound.org/s/389655/
+389658 Footsteps; running; wood; sneakers; consistently close.wav https://freesound.org/s/389658/
+389742 Birds! Clean.wav https://freesound.org/s/389742/
+389804 Shattering Glass.wav https://freesound.org/s/389804/
+391951 coins dropped on wood https://freesound.org/s/391951/
+393769 baby cry.wav https://freesound.org/s/393769/
+395197 Baby Laugh.mp3 https://freesound.org/s/395197/
+395207 cricketsDSC741.wav https://freesound.org/s/395207/
+396311 watersplash.WAV https://freesound.org/s/396311/
+397434 Crowd Cheer https://freesound.org/s/397434/
+398736 birds 01.wav https://freesound.org/s/398736/
+399070 Crowd Waiting Menin Gate 2016.wav https://freesound.org/s/399070/
+399089 3 people laughing together.mp3 https://freesound.org/s/399089/
+400653 Wood panel small snap crack prise https://freesound.org/s/400653/
+402402 splatter.wav https://freesound.org/s/402402/
+403057 hooray.wav https://freesound.org/s/403057/
+403316 A small propeller plane.wav https://freesound.org/s/403316/
+405112 WoodType_1_Footstep_LeatherBoot.wav https://freesound.org/s/405112/
+405140 Autumn leaves falling on forest floor, moderate wind (loopable) https://freesound.org/s/405140/
+406251 water - ice - glass cup - shaking ice (low cut at 196hz) 01.wav https://freesound.org/s/406251/
+406274 hit - wooden 08.wav https://freesound.org/s/406274/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+407013 Wind_Arctic_Storm_Breeze-001.wav https://freesound.org/s/407013/
+407839 coughing https://freesound.org/s/407839/
+409743 29. Respiración agitada.wav https://freesound.org/s/409743/
+410559 Old camera flash.wav https://freesound.org/s/410559/
+411370 Gong_01.wav https://freesound.org/s/411370/
+412858 Knocking three times.MP3 https://freesound.org/s/412858/
+415019 antwerpen duiven vleugels.wav https://freesound.org/s/415019/
+416703 Laugh Group of Children.wav https://freesound.org/s/416703/
+418009 Dripping Faucet 2 https://freesound.org/s/418009/
+419738 Pouring Water.m4a https://freesound.org/s/419738/
+419931 Walk on a gravel.wav https://freesound.org/s/419931/
+420105 01_hammering_the_nail.wav https://freesound.org/s/420105/
+420356 Crash.wav https://freesound.org/s/420356/
+421168 crowd.wav https://freesound.org/s/421168/
+425072 sea 03.wav https://freesound.org/s/425072/
+425074 sea 01.wav https://freesound.org/s/425074/
+426355 Boiling Pot.wav https://freesound.org/s/426355/
+427085 Forest Birds singing https://freesound.org/s/427085/
+428904 camera flash sincroniced.mp3 https://freesound.org/s/428904/
+429181 Ambience : Nature South of France - 2 https://freesound.org/s/429181/
+430702 47. Jarrón rompiendose.wav https://freesound.org/s/430702/
+433578 Nissan Altima car horn honk (raw) https://freesound.org/s/433578/
+433866 Cars - truck idling and revving.wav https://freesound.org/s/433866/

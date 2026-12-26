@@ -1,6 +1,6 @@
 # Gemalte Vollbilder fuer den Nessie-Film (je Drittel ein starkes Bild).  voll.py [name:seed ...]
 import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import sys; sys.path.insert(0,ROOT+'/ideen'); from vs_p import S
+import sys; S=', colorful 2D anime cartoon illustration, thick clean black outlines, smooth cel shading, bright saturated colors, big exaggerated facial expressions, funny and slightly spooky, family friendly, crisp details, no text, no letters, no watermark'
 NES="a gigantic gentle lake monster with a very long neck, a big round friendly head with a short snout, dark teal skin, a pale green belly, large shining brown loving eyes and a soft smile"
 BABY="a small cute baby lake monster with a long neck, a round head, a short snout, teal green skin, a pale green belly and big shining brown eyes"
 BUB="little eight year old Scottish boy with brown hair, freckles, a brown flat cap, a red knitted turtleneck sweater and a green tartan kilt"
