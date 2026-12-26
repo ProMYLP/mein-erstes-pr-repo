@@ -1,0 +1,76 @@
+# Freesound recordings used in the mix, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+55025 hypnotic_motor_ferry_sea.wav https://freesound.org/s/55025/
+102106 072510_crowd_cheer_01.wav https://freesound.org/s/102106/
+104008 Wood_Scraping_Close_1.aif https://freesound.org/s/104008/
+118969 Dog Whine 4.wav https://freesound.org/s/118969/
+120666 ewspr_13.wav https://freesound.org/s/120666/
+125956 Door creak 2.wav https://freesound.org/s/125956/
+131879 Coffe Cup.wav https://freesound.org/s/131879/
+138247 Bus Passing.wav https://freesound.org/s/138247/
+148995 Slap_4.wav https://freesound.org/s/148995/
+155145 chicken-clucking-shortened.mp3 https://freesound.org/s/155145/
+172738 crying woman.wav https://freesound.org/s/172738/
+176542 shutter_01_edit.aif https://freesound.org/s/176542/
+188240 steam-train-whistle.wav https://freesound.org/s/188240/
+190894 children1.mp3 https://freesound.org/s/190894/
+209578 Cash Register Purchase https://freesound.org/s/209578/
+212143 SPLASH (by blaukreuz) https://freesound.org/s/212143/
+232472 surprised gasps.wav https://freesound.org/s/232472/
+240791 thunder 3 https://freesound.org/s/240791/
+251938 frog.mp3 https://freesound.org/s/251938/
+265024 refrigerator door opening and closing.wav https://freesound.org/s/265024/
+315758 Fire Truck Siren https://freesound.org/s/315758/
+320139 Drink Sip and Swallow https://freesound.org/s/320139/
+331449 Dog Sniffing (Near Distance) https://freesound.org/s/331449/
+351304 Cha Ching.wav https://freesound.org/s/351304/
+354103 few small branches snapping, close up, high frequency,H6.wav https://freesound.org/s/354103/
+360942 splat.ogg https://freesound.org/s/360942/
+361030 splat2.ogg https://freesound.org/s/361030/
+365519 Picking up a tea mug.mp3 https://freesound.org/s/365519/
+368388 Female sobbing https://freesound.org/s/368388/
+384213 Woman scream.wav https://freesound.org/s/384213/
+387225 Rainy Woods Ambience.wav https://freesound.org/s/387225/
+387927 Pencil Drawing on Paper - Closer Aspect https://freesound.org/s/387927/
+388518 SlippersOnWoodenFloor.wav https://freesound.org/s/388518/
+389604 tele_Ring.wav https://freesound.org/s/389604/
+389655 Eating cereal; close.wav https://freesound.org/s/389655/
+389658 Footsteps; running; wood; sneakers; consistently close.wav https://freesound.org/s/389658/
+391951 coins dropped on wood https://freesound.org/s/391951/
+395207 cricketsDSC741.wav https://freesound.org/s/395207/
+395264 Sword Movement Single 3 https://freesound.org/s/395264/
+397317 kids_WOAH.wav https://freesound.org/s/397317/
+397434 Crowd Cheer https://freesound.org/s/397434/
+399070 Crowd Waiting Menin Gate 2016.wav https://freesound.org/s/399070/
+399089 3 people laughing together.mp3 https://freesound.org/s/399089/
+400504 very noisey apple eating 1 https://freesound.org/s/400504/
+401550 SFX_Car_Engine_Inside_Idle.wav https://freesound.org/s/401550/
+402402 splatter.wav https://freesound.org/s/402402/
+402443 Knocking Interior Room Door.wav https://freesound.org/s/402443/
+404477 Glass Clink.wav https://freesound.org/s/404477/
+405112 WoodType_1_Footstep_LeatherBoot.wav https://freesound.org/s/405112/
+406274 hit - wooden 08.wav https://freesound.org/s/406274/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+409743 29. Respiración agitada.wav https://freesound.org/s/409743/
+410343 Roar.wav https://freesound.org/s/410343/
+410559 Old camera flash.wav https://freesound.org/s/410559/
+410792 RAPHEL_Gabriel_2017_2018_bulleLacGrotte.wav https://freesound.org/s/410792/
+411370 Gong_01.wav https://freesound.org/s/411370/
+411761 Water Bubbles and Gurgles https://freesound.org/s/411761/
+412858 Knocking three times.MP3 https://freesound.org/s/412858/
+413566 Refrigerator Hum https://freesound.org/s/413566/
+416288 Empty Beer Bottles Clinking, Clanking.wav https://freesound.org/s/416288/
+418009 Dripping Faucet 2 https://freesound.org/s/418009/
+418274 Fire_Wood_Crackle_Dry.WAV https://freesound.org/s/418274/
+419738 Pouring Water.m4a https://freesound.org/s/419738/
+419931 Walk on a gravel.wav https://freesound.org/s/419931/
+421168 crowd.wav https://freesound.org/s/421168/
+422756 Footsteps_Stone_2.wav https://freesound.org/s/422756/
+422758 Footsteps_Gravel_4.wav https://freesound.org/s/422758/
+425074 sea 01.wav https://freesound.org/s/425074/
+426355 Boiling Pot.wav https://freesound.org/s/426355/
+427085 Forest Birds singing https://freesound.org/s/427085/
+427722 05. Suspiro madre.wav https://freesound.org/s/427722/
+428904 camera flash sincroniced.mp3 https://freesound.org/s/428904/
+429181 Ambience : Nature South of France - 2 https://freesound.org/s/429181/
+432996 Male Snore 2.wav https://freesound.org/s/432996/
+433578 Nissan Altima car horn honk (raw) https://freesound.org/s/433578/
