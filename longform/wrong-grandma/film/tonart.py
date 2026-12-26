@@ -1,0 +1,4 @@
+# erlaubte Toene je Musikstueck (0=C … 11=H): Glocken, Glitzern und die Schilder 1 bis 8 werden dahin verschoben
+_G={7,9,11,2,4}; _g={7,10,0,2,3,5}; _gm={7,10,2}; _d={2,3,7,9,0}; _e={4,7,9,11,0,2}; _C={0,2,4,7,9}; _A={9,11,1,4,6}; _a={9,0,2,4,7}; _E={4,6,8,11,1}; _F={5,7,9,0,2}; _c={0,3,5,7,8}; _dm={2,5,7,9,0}
+SC=dict(radio5=_G,montage5=_G,haus5=_G,wiege5=_G,alt5=_G,jacke5=_G,zwei5=_G,schuerze5=_G,oben5=_G,verstehen5=_G,abgeholt5=_G,schluss5=_G,loeffel5=_G,koenig5=_G,tusch5=_G,krank5=_g,wartet5=_g,regen5=_g,vorsicht5=_g,keiner5=_g,acht5=_g,parade5=_g,tango5=_g,viele5=_g,kirche5=_g,treppe5=_g,enthuellt5=_g,karte5=_g,
+ spiegel5=_a,spiegelwarm5=_A,gasse5=_d,schere5=_d,papier5=_e,verkauf5=_C,puppe5_1=_a,puppe5_2=_a,puppe5_3=_a,puppe5_4=_a,auto5=_E,anhalterin5=_C,konzert5=_C,dritte5=_e,seife5=_F,fluss5=_e,suche5=_dm,heim5=_E,feuer5=_c,banshee5=_a,donner5=_dm,riese5=_c,x_schwan={11,1,2,4,6},x_chor6=_G)

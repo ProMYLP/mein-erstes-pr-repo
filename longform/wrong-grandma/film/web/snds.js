@@ -1,0 +1,2 @@
+// Geraeusche und Einstellungen mit echten Zeiten ablegen -> snds.json, shots.json
+const {start,open}=require('./srv.js'),fs=require('fs'); (async()=>{ const s=await start(),[b,p]=await open(s,'page.html?f=12345&noload=1'); const S=await p.evaluate('window.snds()'),I=await p.evaluate('window.info'); fs.writeFileSync('snds.json',JSON.stringify(S)); fs.writeFileSync('shots.json',JSON.stringify(I)); console.log(S.sounds.length,'Geraeusche',S.beds.length,'lange;',I.length,'Einstellungen'); await b.close(); s.close(); })();
