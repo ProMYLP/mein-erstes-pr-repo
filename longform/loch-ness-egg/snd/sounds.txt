@@ -1,0 +1,82 @@
+# Freesound recordings used in the mix, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+55025 hypnotic_motor_ferry_sea.wav https://freesound.org/s/55025/
+102106 072510_crowd_cheer_01.wav https://freesound.org/s/102106/
+125956 Door creak 2.wav https://freesound.org/s/125956/
+131879 Coffe Cup.wav https://freesound.org/s/131879/
+138247 Bus Passing.wav https://freesound.org/s/138247/
+143125 ratSqueak.wav https://freesound.org/s/143125/
+144890 Crack_of_branch.wav https://freesound.org/s/144890/
+148949 Squeak_window_1.wav https://freesound.org/s/148949/
+166710 seagull 2 fx.wav https://freesound.org/s/166710/
+174892 110717_02 (3) seagull.wav https://freesound.org/s/174892/
+176542 shutter_01_edit.aif https://freesound.org/s/176542/
+188240 steam-train-whistle.wav https://freesound.org/s/188240/
+192761 Ryuuzan_shop_door_bell00.wav https://freesound.org/s/192761/
+209578 Cash Register Purchase https://freesound.org/s/209578/
+212143 SPLASH (by blaukreuz) https://freesound.org/s/212143/
+233127 Cow - Moo 4 - 96kHz.wav https://freesound.org/s/233127/
+233130 Cow - Moo 1 - 96kHz.wav https://freesound.org/s/233130/
+233133 Cow - Moo 6 - 96kHz.wav https://freesound.org/s/233133/
+240015 Squeeze Toy.mp3 https://freesound.org/s/240015/
+240791 thunder 3 https://freesound.org/s/240791/
+262699 Walking on Snow  https://freesound.org/s/262699/
+263905 Ice 1 https://freesound.org/s/263905/
+263920 Ice 8 https://freesound.org/s/263920/
+263931 Ice 4 https://freesound.org/s/263931/
+264154 creak8.wav https://freesound.org/s/264154/
+265003 two knocks.wav https://freesound.org/s/265003/
+316579 Water_Paddle_med_017.wav https://freesound.org/s/316579/
+320139 Drink Sip and Swallow https://freesound.org/s/320139/
+332112 newspaper_open_point.wav https://freesound.org/s/332112/
+351304 Cha Ching.wav https://freesound.org/s/351304/
+354103 few small branches snapping, close up, high frequency,H6.wav https://freesound.org/s/354103/
+360942 splat.ogg https://freesound.org/s/360942/
+361030 splat2.ogg https://freesound.org/s/361030/
+379234 skiffy1.wav https://freesound.org/s/379234/
+387927 Pencil Drawing on Paper - Closer Aspect https://freesound.org/s/387927/
+388518 SlippersOnWoodenFloor.wav https://freesound.org/s/388518/
+389658 Footsteps; running; wood; sneakers; consistently close.wav https://freesound.org/s/389658/
+391951 coins dropped on wood https://freesound.org/s/391951/
+394932 Boat ride https://freesound.org/s/394932/
+397236 Horse Snort.wav https://freesound.org/s/397236/
+397317 kids_WOAH.wav https://freesound.org/s/397317/
+397434 Crowd Cheer https://freesound.org/s/397434/
+399070 Crowd Waiting Menin Gate 2016.wav https://freesound.org/s/399070/
+399089 3 people laughing together.mp3 https://freesound.org/s/399089/
+400504 very noisey apple eating 1 https://freesound.org/s/400504/
+401550 SFX_Car_Engine_Inside_Idle.wav https://freesound.org/s/401550/
+402402 splatter.wav https://freesound.org/s/402402/
+402443 Knocking Interior Room Door.wav https://freesound.org/s/402443/
+404436 Bottle_Rocket_1.wav https://freesound.org/s/404436/
+405112 WoodType_1_Footstep_LeatherBoot.wav https://freesound.org/s/405112/
+406190 door heavy sliding open close hotel balcony door with rubber insulation cracking roomy roof acoustic with vent noise Gaza 2016.wav https://freesound.org/s/406190/
+406251 water - ice - glass cup - shaking ice (low cut at 196hz) 01.wav https://freesound.org/s/406251/
+406274 hit - wooden 08.wav https://freesound.org/s/406274/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+407013 Wind_Arctic_Storm_Breeze-001.wav https://freesound.org/s/407013/
+407839 coughing https://freesound.org/s/407839/
+410343 Roar.wav https://freesound.org/s/410343/
+410493 Cough Cof Cof Cof https://freesound.org/s/410493/
+410559 Old camera flash.wav https://freesound.org/s/410559/
+410792 RAPHEL_Gabriel_2017_2018_bulleLacGrotte.wav https://freesound.org/s/410792/
+411370 Gong_01.wav https://freesound.org/s/411370/
+411761 Water Bubbles and Gurgles https://freesound.org/s/411761/
+412858 Knocking three times.MP3 https://freesound.org/s/412858/
+414260 windingOldAlarmClock.wav https://freesound.org/s/414260/
+416703 Laugh Group of Children.wav https://freesound.org/s/416703/
+418009 Dripping Faucet 2 https://freesound.org/s/418009/
+418274 Fire_Wood_Crackle_Dry.WAV https://freesound.org/s/418274/
+419738 Pouring Water.m4a https://freesound.org/s/419738/
+419931 Walk on a gravel.wav https://freesound.org/s/419931/
+420105 01_hammering_the_nail.wav https://freesound.org/s/420105/
+421168 crowd.wav https://freesound.org/s/421168/
+422756 Footsteps_Stone_2.wav https://freesound.org/s/422756/
+422758 Footsteps_Gravel_4.wav https://freesound.org/s/422758/
+425072 sea 03.wav https://freesound.org/s/425072/
+425074 sea 01.wav https://freesound.org/s/425074/
+426355 Boiling Pot.wav https://freesound.org/s/426355/
+427085 Forest Birds singing https://freesound.org/s/427085/
+428904 camera flash sincroniced.mp3 https://freesound.org/s/428904/
+432996 Male Snore 2.wav https://freesound.org/s/432996/
+433578 Nissan Altima car horn honk (raw) https://freesound.org/s/433578/
+433866 Cars - truck idling and revving.wav https://freesound.org/s/433866/
