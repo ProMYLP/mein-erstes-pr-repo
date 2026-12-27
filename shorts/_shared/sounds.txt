@@ -1,0 +1,98 @@
+# Freesound recordings used in these shorts, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+10425 rustle.paper_Tear_6.aif https://freesound.org/s/10425/
+55044 church_bell.wav https://freesound.org/s/55044/
+72674 sewing_machine.wav https://freesound.org/s/72674/
+95056 car start .aif https://freesound.org/s/95056/
+104098 Wooden Door Squeaking Short 2.aif https://freesound.org/s/104098/
+108519 Fast Snore .wav https://freesound.org/s/108519/
+118965 Dog Sniffing.wav https://freesound.org/s/118965/
+119917 Ice Cubes Dropped in a Glass.aif https://freesound.org/s/119917/
+120107 Bird Wings.aif https://freesound.org/s/120107/
+120666 ewspr_13.wav https://freesound.org/s/120666/
+144890 Crack_of_branch.wav https://freesound.org/s/144890/
+148915 Crazy old man laugh.wav https://freesound.org/s/148915/
+155145 chicken-clucking-shortened.mp3 https://freesound.org/s/155145/
+164595 Water splash 6.wav https://freesound.org/s/164595/
+166157 Scream_male.wav https://freesound.org/s/166157/
+172738 crying woman.wav https://freesound.org/s/172738/
+176542 shutter_01_edit.aif https://freesound.org/s/176542/
+185069 dragonroar.wav https://freesound.org/s/185069/
+192761 Ryuuzan_shop_door_bell00.wav https://freesound.org/s/192761/
+219657 Little Girl Yelling https://freesound.org/s/219657/
+233093 Chicken - Buck - 96kHz.wav https://freesound.org/s/233093/
+233095 Chicken - Buck 4 - 96kHz.wav https://freesound.org/s/233095/
+233097 Chicken - Buck 2 - 96kHz.wav https://freesound.org/s/233097/
+233133 Cow - Moo 6 - 96kHz.wav https://freesound.org/s/233133/
+240015 Squeeze Toy.mp3 https://freesound.org/s/240015/
+240139 Yawn (Male) https://freesound.org/s/240139/
+241591 pandoramachineannalisaloefflerscreams_03.flac https://freesound.org/s/241591/
+263920 Ice 8 https://freesound.org/s/263920/
+264154 creak8.wav https://freesound.org/s/264154/
+275808 Hmmmm! (Male) https://freesound.org/s/275808/
+324895 Crowd gasp.wav https://freesound.org/s/324895/
+333397 Gasp 5 with shock.wav https://freesound.org/s/333397/
+337736 Needle Drop 2 https://freesound.org/s/337736/
+340962 Children cheering at parade https://freesound.org/s/340962/
+341509 Sound inside school.wav https://freesound.org/s/341509/
+343991 giggle8.wav https://freesound.org/s/343991/
+344407 Male Gasp 1.wav https://freesound.org/s/344407/
+347387 balloon_blow_pop_ST.wav https://freesound.org/s/347387/
+350425 Stampede https://freesound.org/s/350425/
+351170 quick giggle.wav https://freesound.org/s/351170/
+351304 Cha Ching.wav https://freesound.org/s/351304/
+379407 12pop.wav https://freesound.org/s/379407/
+380273 Ice Cubes Drop Glass 04.wav https://freesound.org/s/380273/
+384213 Woman scream.wav https://freesound.org/s/384213/
+387225 Rainy Woods Ambience.wav https://freesound.org/s/387225/
+387955 Water, mall fountain https://freesound.org/s/387955/
+388314 Regency chimes 1 https://freesound.org/s/388314/
+389463 Human_Burp.wav https://freesound.org/s/389463/
+389604 tele_Ring.wav https://freesound.org/s/389604/
+389655 Eating cereal; close.wav https://freesound.org/s/389655/
+390826 PenWrite01.wav https://freesound.org/s/390826/
+393003 Tormenta de nieve.wav https://freesound.org/s/393003/
+395199 Child Cough.mp3 https://freesound.org/s/395199/
+395264 Sword Movement Single 3 https://freesound.org/s/395264/
+395824 spilled coins https://freesound.org/s/395824/
+396240 Welding_Electric Sparks.wav https://freesound.org/s/396240/
+397317 kids_WOAH.wav https://freesound.org/s/397317/
+397434 Crowd Cheer https://freesound.org/s/397434/
+398734 owl.wav https://freesound.org/s/398734/
+398736 birds 01.wav https://freesound.org/s/398736/
+399070 Crowd Waiting Menin Gate 2016.wav https://freesound.org/s/399070/
+399326 thunder - thunder roll 02.wav https://freesound.org/s/399326/
+399761 Burp 8 https://freesound.org/s/399761/
+399762 Burp 19 https://freesound.org/s/399762/
+400504 very noisey apple eating 1 https://freesound.org/s/400504/
+400992 Winter Winds https://freesound.org/s/400992/
+401550 SFX_Car_Engine_Inside_Idle.wav https://freesound.org/s/401550/
+402402 splatter.wav https://freesound.org/s/402402/
+403057 hooray.wav https://freesound.org/s/403057/
+403058 laughs https://freesound.org/s/403058/
+404436 Bottle_Rocket_1.wav https://freesound.org/s/404436/
+404477 Glass Clink.wav https://freesound.org/s/404477/
+405754 sizzle3-water-into-hot-pan.wav https://freesound.org/s/405754/
+406251 water - ice - glass cup - shaking ice (low cut at 196hz) 01.wav https://freesound.org/s/406251/
+406428 Cutlery-003.wav https://freesound.org/s/406428/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+409743 29. Respiración agitada.wav https://freesound.org/s/409743/
+410343 Roar.wav https://freesound.org/s/410343/
+412310 Eating.wav https://freesound.org/s/412310/
+412858 Knocking three times.MP3 https://freesound.org/s/412858/
+414213 gasp.wav https://freesound.org/s/414213/
+416703 Laugh Group of Children.wav https://freesound.org/s/416703/
+416893 Duck_Hyde_park https://freesound.org/s/416893/
+419738 Pouring Water.m4a https://freesound.org/s/419738/
+420356 Crash.wav https://freesound.org/s/420356/
+420469 Rain.wav https://freesound.org/s/420469/
+420552 Footsteps_Snow_06.wav https://freesound.org/s/420552/
+422850 Fire_Crackle_02.wav https://freesound.org/s/422850/
+425776 Girl Crying.wav https://freesound.org/s/425776/
+426259 Keyboard Clicking.m4a https://freesound.org/s/426259/
+426815 paper_rustle_2.wav https://freesound.org/s/426815/
+427085 Forest Birds singing https://freesound.org/s/427085/
+429111 04-CatEating.wav https://freesound.org/s/429111/
+429124 26-Roar.wav https://freesound.org/s/429124/
+429181 Ambience : Nature South of France - 2 https://freesound.org/s/429181/
+432996 Male Snore 2.wav https://freesound.org/s/432996/
+434108 8 year old boy laughing mix https://freesound.org/s/434108/

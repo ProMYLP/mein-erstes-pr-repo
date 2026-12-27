@@ -1,0 +1,25 @@
+# Malauftraege fuer Film 6 (Sensenmann + Mutter Natur).  Bildrechts = Papas Seite (grau, kahl), bildlinks = Mamas Seite (gruen, Blumen).  Tische, Kuehlschrank, Betten, Autos und alle Figuren werden gezeichnet.
+ST=" Hand-drawn 2D cartoon background painting from a modern animated family film: clean bold black ink outlines, flat cel shading with soft painterly light, rich clear colours, subtle paper grain."
+NP=" Empty scene without people and without animals. No text, no letters, no writing anywhere."
+B={
+# ---- das Haus
+'haus':"A funny family house on a sunny day, seen straight from the front, the house stands exactly in the middle: the left half of the house is completely overgrown with green ivy, pink and yellow flowers and a blossoming tree next to it, the right half of the same house is dark grey, bare and tidy, with a black leafless tree next to it. One front door exactly in the middle. Blue sky with small white clouds, a wide green lawn in the whole foreground."+NP,
+'haus_dschungel':('haus',"The same house in a hot summer that never ends: the whole house and both trees are overgrown with giant green plants, huge leaves, giant sunflowers and vines, very high green grass everywhere, hazy yellow heat in the air."),
+'haus_gold':('haus',"The same house in the most beautiful autumn at night: all plants, the ivy, both trees and the lawn are golden yellow, orange and red, thousands of golden leaves in the air, deep blue night sky, warm golden light."),
+'haus_schnee':('haus',"The same house on a quiet winter night: thick white snow on the roof, on both trees and on the lawn, one window with warm yellow light, deep dark blue sky, snowflakes."),
+'kueche':"The kitchen of a funny family house on a sunny morning, seen straight from the front like a stage set: at the far left a wall completely overgrown with green ivy, pink flowers and hanging plants, at the far right a neat dark grey wall with black shelves and black candles, in the middle a big empty cream coloured wall, morning sunlight, old wooden floor in the whole foreground. No table, no chairs, no fridge, no window."+NP,
+'keller':"The basement of an old house, seen straight from the front: a grey stone wall in the middle with several empty iron hooks, one bare light bulb with warm light above, an old red wooden sled leans at the wall at the far left, cardboard boxes at the far right, grey concrete floor in the foreground."+NP,
+# ---- draussen
+'strasse_schnee':('strasse',"The same street with the same five houses on a quiet winter night: thick white snow on all roofs, on the trees, on the sidewalk and on the whole street, dark blue night sky with stars, warm yellow light in the windows."),
+'weg':"A long straight snowy street at night, seen in one-point perspective from the middle of the road: dark blue snowy trees and small dark houses at both sides, deep snow, and far away at the end of the street, exactly in the middle of the picture, a big soft warm golden light like a sunrise. Snowflakes, magical and peaceful mood."+NP,
+'veranda':"The wooden front porch of a small old white country house on a hot sunny day, seen straight from the front: one long empty wall of white wooden boards in the middle, one window with yellow curtains at the far left, hanging flower baskets with red flowers, giant green vines and huge leaves grow in from both sides, wide wooden porch floor in the foreground. No door, no chairs."+NP,
+'strand':"A wide sunny beach on a hot summer day, seen straight from the front: a broad strip of light yellow sand in the whole foreground, behind it the calm turquoise sea with small waves from the left edge to the right edge, blue sky with a few white clouds. Completely empty beach."+NP,
+'huegel':"One huge beautiful old tree with a big round crown of bright green leaves stands alone on a soft green hill in the middle of the picture, a wide green valley with small round green trees and a river behind it, clear blue sky, soft sunlight, a wide empty meadow in the foreground."+NP,
+'huegel_gold':('huegel',"The same hill in the most beautiful autumn: the big tree and all trees in the valley are golden yellow, orange and deep red, the meadow is full of golden leaves, warm golden evening light, pink and orange sky."),
+'urwelt':"The young planet Earth billions of years ago, seen straight from the front: a wide flat shore of dark rocks with one small round shallow pool of warm water in the middle of the foreground, steaming volcanoes far behind, a huge pale moon in a red and violet sky. No plants."+NP,
+# ---- Schule
+# ---- die Stadt
+'laden_dschungel':('laden',"The same grocery store completely overgrown like a jungle at night: a big green apple tree grows through the floor at the left, thick vines and huge leaves on all shelves and on the ceiling, giant grass between the shelves, the milk shelf in the middle still glows white."),
+'laden_gold':('laden_dschungel',"The same overgrown store in the most beautiful autumn: all leaves, vines and grass are golden yellow, orange and red, the floor is covered with golden leaves, warm golden light everywhere."),
+}
+if __name__=='__main__': print(len(B),*B)
