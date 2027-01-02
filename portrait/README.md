@@ -21,7 +21,7 @@ How it is built:
 1. `zeilen.py` holds the new spoken lines, `plan.py` says which lines of the film and which new lines make up a Short, and how long the pauses are. `waehl.py` compares the takes of the new lines (speech recognition, speed, pitch) and stores the word times.
 2. `python3 bau.py s1` joins the voice and writes `s1/web/timing.json`. The word numbers of the film lines stay the same, so shots can be reused.
 3. `python3 mach.py s1 medusa-and-invisible-man` copies the drawing code of the film and changes its engine: the world stays 1920x1080, the canvas becomes 1080x1920, zoom 1 shows the full height. The files in `vor/` replace the ones of the film: `abo.js` (subscribe button, film card, arrows at the end), `capt.js` (big captions), `page.html` and the test programs.
-4. `<short>/shots1.js` holds the shots; copy it to `<short>/web/shots1.js`. `prompts.json` holds the prompts of the painted pictures (FLUX.2 klein 4B, Apache-2.0), `hochhk.py` enlarges them to 1440x2560 (Real-ESRGAN anime 6B, BSD-3).
+4. `<short>/shots1.js` holds the shots; copy it to `<short>/web/shots1.js`. `prompts.json` holds the prompts of the painted pictures (FLUX.2 klein 4B, Apache-2.0), `hochhk.py` enlarges them to 1440x2560 (Real-ESRGAN anime 6B, BSD-3). `flick.py` and `flick_schuh.py` repair painting mistakes by hand: the head of the invisible dad, a stranger in the flour cloud, tiny letters, a shoe in the wrong colour.
 5. `tonbau.py` or `tonbau2.py` takes over the sound programs of the film; `<short>/mix_m.py` (music), `mix_ort.py` (ambience of the new pictures), `mix_abo.py` and `mix_neu.py` (new sounds) belong to the Short. `musikpruef.py` looks for gaps and overlaps in the music.
 
 ```

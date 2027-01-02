@@ -14,7 +14,7 @@ const deckeB=(c,y)=>{ ink(c,curve([[-120,y,1],[300,y-34],[960,y-52],[1620,y-34],
 const DB=(c,q,a,tx)=>denk(c,960,206,510,300,c=>{ flaeche(c,'#fff3cf','#ffe3a0'); uhr(c,-112,0,96,12,{}); hammerT(c,122,38,.60,.2+sin(q.t*3)*.1,{}); },{k:pop(q.on(a),.35),tx,ty:172});
 const pssst=(c,x,y,s=1,col='#fbd9b8')=>mit(c,x,y,s,0,c=>{ ink(c,RR(-15,-84,30,96,15),col,{lw:6,sh:.08}); ink(c,oval(4,34,46,36,0,.5,215),col,{lw:6,sh:.10}); });
 // ================================================================ a1  Mama riesig, Papa winzig, Papa im Schuh
-sh('a1',{bg:'p_gross',cam:[960,540,1.0,960,500,1.14],ease:'s',hud:(c,q)=>txt(c,'8 FEET',540,250,190,{k:pop(q.on('a1:3')),rot:-.03})},()=>{});
+sh('a1',{bg:'p_gross',cam:[960,540,1.0,960,500,1.14],ease:'s',hud:(c,q)=>txt(c,'8 FEET',500,668,186,{k:pop(q.on('a1:3')),rot:-.03})},()=>{});
 sfx('zoom','a1+.05',.5); sfx('wuchs','a1:2',.8); sfx('ding','a1:4',.6);
 sh('a1:6-.05',{bg:'v_hand',lit:'hell',frei:1,cam:[770,560,1.06,566,766,1.75],ease:'s',hud:(c,q)=>txt(c,'1 INCH',540,270,190,{k:pop(q.on('a1:9-.1')),rot:.03})},()=>{});
 sfx('schwung_klein','a1:6',.5); sfx('ping','a1:9',.8);
