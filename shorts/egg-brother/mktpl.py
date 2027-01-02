@@ -1,0 +1,38 @@
+s=open('../ei/story.tpl.js').read()
+def cut(a,b,new,incl_b=False):
+    global s
+    assert s.count(a)==1,(a[:70],s.count(a)); i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[(j+len(b)) if incl_b else j:]
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a[:70],s.count(a)); s=s.replace(a,b)
+rep("import { buildRooms } from './rooms.js';","import * as YP from './yprops.js';\nimport * as UP from './uprops.js';\nimport * as BRP from './brprops.js';\nimport * as ZP from './zprops.js';\nimport { sign } from './world.js';")
+cut("  const TX=1100,FX=1200;","  const ST=stars(420,5);","""  const WX=400,SX=1500,IX=1700,QX=2000;
+  set('str',UP.strasse({house:(i,c)=>house(8.2,7+(i%3)*1.2,6,c[0],{roof:c[1]}),tree:(i)=>tree(1.25)}),SX,0,0);
+  { const wo=LP.wohn(); const alt=wo.userData.bild; if(alt) alt.parent.remove(alt); set('woh',wo,WX,0,0); } set('inn',BRP.innen(),IX,0,0); set('fot',BRP.fotowand(),QX,0,0);
+""")
+cut("  // ---- Milo, Gus, Ruby, Tommy, Leo, Kim, Direktorin, Mama","  // ---------- Requisiten ----------","""  // ---- Milo (heute, mit drei, mit sechs), der kleine Bruder, Mama, Papa, Buergermeister, Baecker, Lehrerin, Kinder, Brautpaar, Muellmann, Babys
+  const MI={seed:3,skin:0xf6c39a,shirt:0xff8427,sleeve:0xfff1da,dec:'vest',pants:0x3a66a8,shoes:0xf7f8fc,hairC:HC,freckles:1,hair:'messy',scale:.94};
+  const m=add(actor(MI)), k3=add(actor({...MI,shirt:0xffd23e,sleeve:0xffd23e,dec:'stripes',decC:'#ff8427',shoes:0xe2483c,scale:.52,head:1.30})), k6=add(actor({...MI,shirt:0x5fb8e8,sleeve:0xffffff,dec:'stripes',decC:'#ffffff',shoes:0xe2483c,scale:.70,head:1.14}));
+  const kb=add(actor({seed:3,skin:0xf6c39a,shirt:0x9fd8f0,sleeve:0x9fd8f0,dec:'pj',pants:0x9fd8f0,shoes:0xf6c39a,hairC:HC,browC:HC,freckles:1,hair:'messy',scale:.60,head:1.24}));
+  const DB={seed:9,skin:0xf2b98e,hair:'messy',hairC:HC,scale:1.1,shirt:0x3f9a62,dec:'plaid',pants:0x3a5a8c,shoes:0x7a4a2e,must:0x5d3718};
+  const da=add(actor(DB)), mu=add(actor({seed:54,skin:0xffd3ae,shirt:0x2fa87a,dec:'apron',skirt:0x34508c,hair:'side',hairC:HC,lash:1,shoes:0xe2303c,scale:1.08}));
+  const bm=add(actor({seed:12,skin:0xf0bd96,shirt:0x22263a,dec:'mayor',pants:0x22263a,hat:'top',hair:'grey',hairC:0xe8e8ee,must:0xe8e8ee,old:1,shoes:0x15161f,scale:1.1}));
+  const ba=add(actor({seed:73,skin:0xf3bf94,hair:'short',hairC:0x5a2f1a,must:0x5a2f1a,scale:1.12,shirt:0xffffff,sleeve:0xf3bf94,dec:'apron',pants:0x4a5a78,hat:'chef',shoes:0x3a2a20}));
+  const le=add(actor({seed:74,skin:0x8d5a3a,hairC:0x2a1a14,glasses:0x22283a,lash:1,scale:1.06,shirt:0x8a5ac8,sleeve:0x8a5ac8,dec:'pearls',skirt:0x5a3f8a,hair:'bun',shoes:0x3a2a50}));
+  const li=add(actor({seed:53,skin:0xffd9b8,hair:'pig',hairC:0xd98a2f,lash:1,freckles:1,scale:.80,head:1.08,shirt:0xff4f97,sleeve:0xffffff,dec:'heart',pants:0xffffff,skirt:0xff4f97,shoes:0xffd23e})), to=add(actor({seed:62,skin:0xf3bf94,hair:'spiky',hairC:0xd9a441,scale:.84,shirt:0x2f9e5b,dec:'stripes',decC:'#ffffff',pants:0x34508c,shoes:0xffffff})), ki=add(actor({seed:65,skin:0x8d5a3a,shirt:0xffcf33,sleeve:0xffcf33,dec:'bolt',decC:'#e2303c',pants:0x3a4a66,shoes:0xe2303c,hair:'short',hairC:0x1c1410,glasses:0x2f6fd0,scale:.82}));
+  const br=add(actor({seed:71,skin:0xffd9b8,shirt:0xffffff,sleeve:0xffffff,dec:'pearls',skirt:0xffffff,hair:'bob',hairC:0x9a4f2a,lash:1,shoes:0xffffff,scale:1.02})), gr=add(actor({seed:78,skin:0xc98a5c,shirt:0x22263a,sleeve:0x22263a,dec:'suit',pants:0x22263a,shoes:0x101218,hair:'short',hairC:0x1c1410,scale:1.10}));
+  const tr=add(actor({seed:44,skin:0xf3bf94,shirt:0xf2b134,dec:'plain',pants:0x5b4a3a,hat:'cap',hatC:0x2f9e5b,hair:'short',hairC:0x5a3a22,must:0x5a3a22,scale:1.14}));
+  const BY={skin:0xffd9b8,dec:'pj',shoes:0xffe27a,hair:null,scale:.44,head:1.75}; const b0=add(actor({...BY,seed:99,shirt:0xffffff,sleeve:0xffffff,pants:0xffffff})), b1=add(actor({...BY,seed:101,skin:0x8d5a3a,shirt:0xffe27a,sleeve:0xffe27a,pants:0xffe27a})), b2=add(actor({...BY,seed:102,skin:0xf0bd96,shirt:0xffc4d8,sleeve:0xffc4d8,pants:0xffc4d8})), bb=add(actor({...BY,seed:103,skin:0xf0bd96,shirt:0x22263a,sleeve:0x22263a,dec:'mayor',pants:0x22263a,shoes:0x15161f,hat:'top',must:0xe8e8ee}));
+""")
+cut("  const TF=(f)=>()=>EP.tafel(f);","  for(let i=0;i<26;i++){ const s=halo","""  for(const [n,f] of Object.entries({ei:BRP.bruderei,kap:BRP.kappe,kreR:()=>BRP.kreide(0xe8392f),split:()=>BRP.splitter(18),e0:()=>BRP.kleinei(0x9fd8f0,0xffffff),e1:()=>BRP.kleinei(0xffb0c8,0xffffff),e2:()=>BRP.kleinei(0xb8e08a,0xfff6c0),e3:()=>BRP.kleinei(0xd0b0f0,0xffffff),e4:()=>BRP.kleinei(0x3a4060,0xffd23e),n0:()=>PR.nest(.62,3),n1:()=>PR.nest(.62,5),n2:()=>PR.nest(.62,8),n3:()=>PR.nest(.62,9),n4:()=>PR.nest(.62,11),nG:()=>PR.nest(1.0,2),
+    lak:BRP.laken,s_dr:BRP.SCHATT.drache,s_fl:BRP.SCHATT.flamme,s_ri:BRP.SCHATT.ritter,s_sc:BRP.SCHATT.schiff,s_sa:BRP.SCHATT.sandwich,p_dr:BRP.STAB.drache,p_sc:BRP.STAB.schiff,p_sa:BRP.STAB.sandwich,muell:BRP.muellw,hub:BRP.hubbel,boll:BRP.boller,bech:BRP.becher,burg:BRP.burg,bogen:BRP.bogen,berg:()=>BRP.buecher(40),tm0:()=>BRP.turm(24,2),tm1:()=>BRP.turm(30,5),tm2:()=>BRP.turm(20,9),tagS:BRP.tagS,hallo0:()=>BRP.blase('HELLO!'),hallo1:()=>BRP.blase('HELLO!'),hallo2:()=>BRP.blase('HELLO!'),
+    ton:RP.tonne,tond:RP.deckel,pf:()=>ZP.pfanne(),stock:HP.stock,steth:MP.steth,buch:()=>XP.book('THE','DRAGON','Vol. 611','#e8392f'),tas:()=>AP.tasche(.55,.44,0x5a3a22,.18),torte:()=>FP.torte('8'),tisch2:()=>PP.tisch(1.0,1.2),lampe:XP.lantern,knopf:HP.knopfP,kis0:()=>MP.kissen(),decke:()=>MP.decke(),schl:YP.schleier,strau:YP.strauss,konf:()=>YP.konfetti(150),bank:bench,ho:UP.hochzeit,zet:()=>YP.zettel([['RULE 8:',.20,120,'#c81e2e'],['NO EGGS',.44,132],['AFTER',.63,84],['8 YEARS',.82,120]],'#fffaf0',1.25,1.55),brot:()=>RP.brot(),brot2:()=>RP.brot(),brot3:()=>RP.brot(),ente:()=>PP.ente(1),kiosk:()=>grp(),uhr:YP.uhr})) pr(n,f());
+  for(let i=0;i<3;i++){ const q=new THREE.Sprite(numMat('Z',[['#ffffff','#a8c8ff']][0])); q.renderOrder=6; pr('zz'+i,q); } { const q=new THREE.Sprite(numMat('KNOCK',['#fff6c9','#ffb01f'])); q.renderOrder=6; pr('kn0',q); const r=new THREE.Sprite(numMat('KNOCK',['#fff6c9','#ffb01f'])); r.renderOrder=6; pr('kn1',r); }
+""")
+rep("const KY=['hi','si','f','cl']","""Object.assign(HI,{ hoch:[[0,'#2a7be0'],[.45,'#62b4f4'],[.72,'#bfe4fa'],[1,'#e8f6ff']], stube:[[0,'#ffe2c4'],[1,'#fff2dc']], nachtw:[[0,'#1a2358'],[1,'#3a4a90']], theat:[[0,'#2a1a30'],[1,'#5a3a40']], einst:[[0,'#5fa0e8'],[.42,'#a8d4f4'],[.62,'#ffe9c0'],[1,'#fff4dc']], schale:[[0,'#ffe9c4'],[1,'#fff6e0']], spaet:[[0,'#3a4fb8'],[.40,'#c87aa8'],[.62,'#ffb070'],[1,'#ffe0a8']] });
+Object.assign(EN,{ hoch:{hc:0xe0f0ff,hg:0xa8c0a0,hi:1.35,sc:0xfff0d2,si:2.9,f:1.6,fog:0xc8e6f8,cl:.6}, stube:{hc:0xfff2e0,hg:0xc8b0a0,hi:1.1,sc:0xffe8c8,si:2.0,f:1.25,fog:0xffe8d0,cl:0}, nachtw:{hc:0x93a6ff,hg:0x3a3f78,hi:.92,sc:0xc4d2ff,si:1.15,f:.72,fog:0x26306c,cl:0}, theat:{hc:0xffc890,hg:0x5a4058,hi:.62,sc:0xffb060,si:.95,f:.72,fog:0x3a2636,cl:0}, einst:{hc:0xfff4e4,hg:0xb8a888,hi:1.25,sc:0xffdfa8,si:3.0,f:1.5,fog:0xfbead0,cl:.55}, schale:{hc:0xfff4dc,hg:0xe0b880,hi:1.55,sc:0xfff0c8,si:1.7,f:1.1,fog:0xffe9c4,cl:0}, spaet:{hc:0xffd0c0,hg:0x8a7098,hi:1.15,sc:0xffb070,si:2.4,f:1.2,fog:0xe8a898,cl:.3} });
+const KY=['hi','si','f','cl']""")
+cut("  // Tafelseite: Ei auf dem roten Stuhl","  // Arm zeigt auf einen Punkt","""  const RN=(i,k)=>{ const v=Math.sin(i*127.1+k*311.7)*43758.5453; return v-Math.floor(v); };
+  const onCam=(n,x,y,z,s=1,rx=0,ry=0,rz=0)=>{ const o=P[n]; o.visible=true; cam.updateMatrixWorld(); o.position.set(x,y,z).applyMatrix4(cam.matrixWorld); o.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz))); o.scale.setScalar(s); return o; };
+""")
+open('story.tpl.js','w').write(s); print(len(s))

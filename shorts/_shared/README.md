@@ -33,4 +33,5 @@ Files:
 - `world.js`, `world-winter.js`: the town in summer and at Christmas; `rooms.js`, `xrooms.js`: rooms
 - `props.js` and `*props.js`: props, grouped by the short they were first made for
 - `kit.js`: small 3D helpers
+- `v2/`: newer versions of shared files with the same name; the README of a short says if it needs them (copy them over the older ones)
 - `_defs.py`, `_mus.py`: sound and music functions
