@@ -1,0 +1,98 @@
+# Freesound recordings used in the mix, all CC0 (public domain). Number = Freesound id, taken from the FSD50K data set.
+10423 rustle.paper_Tear_4.aif https://freesound.org/s/10423/
+11582 freezer close.WAV https://freesound.org/s/11582/
+14262 alarm_clock.wav https://freesound.org/s/14262/
+54505 sneeze.wav https://freesound.org/s/54505/
+72674 sewing_machine.wav https://freesound.org/s/72674/
+104008 Wood_Scraping_Close_1.aif https://freesound.org/s/104008/
+120666 ewspr_13.wav https://freesound.org/s/120666/
+125956 Door creak 2.wav https://freesound.org/s/125956/
+131879 Coffe Cup.wav https://freesound.org/s/131879/
+133851 heavy knocking https://freesound.org/s/133851/
+138247 Bus Passing.wav https://freesound.org/s/138247/
+144494 Medieval Bell D4 https://freesound.org/s/144494/
+157163 Man Sniffling https://freesound.org/s/157163/
+169628 Male voice screaming loudly https://freesound.org/s/169628/
+172738 crying woman.wav https://freesound.org/s/172738/
+176542 shutter_01_edit.aif https://freesound.org/s/176542/
+178889 car park skiding corner.wav https://freesound.org/s/178889/
+188204 Wooden chair, slide scrape on wood floor.wav https://freesound.org/s/188204/
+188240 steam-train-whistle.wav https://freesound.org/s/188240/
+190894 children1.mp3 https://freesound.org/s/190894/
+192761 Ryuuzan_shop_door_bell00.wav https://freesound.org/s/192761/
+212143 SPLASH (by blaukreuz) https://freesound.org/s/212143/
+217501 Shuffling cards 02.WAV https://freesound.org/s/217501/
+219657 Little Girl Yelling https://freesound.org/s/219657/
+223697 sangsvan-short.aiff https://freesound.org/s/223697/
+240015 Squeeze Toy.mp3 https://freesound.org/s/240015/
+240791 thunder 3 https://freesound.org/s/240791/
+251938 frog.mp3 https://freesound.org/s/251938/
+275808 Hmmmm! (Male) https://freesound.org/s/275808/
+276279 fountain, stream, water https://freesound.org/s/276279/
+315758 Fire Truck Siren https://freesound.org/s/315758/
+320139 Drink Sip and Swallow https://freesound.org/s/320139/
+340962 Children cheering at parade https://freesound.org/s/340962/
+344664 Spray Bottle.mp3 https://freesound.org/s/344664/
+344712 Glass_rubbing_cups.wav https://freesound.org/s/344712/
+346663 Baby Cry.wav https://freesound.org/s/346663/
+350425 Stampede https://freesound.org/s/350425/
+354103 few small branches snapping, close up, high frequency,H6.wav https://freesound.org/s/354103/
+361030 splat2.ogg https://freesound.org/s/361030/
+361172 Crowd on Stairs.wav https://freesound.org/s/361172/
+365519 Picking up a tea mug.mp3 https://freesound.org/s/365519/
+365541 Toilet Paper.mp3 https://freesound.org/s/365541/
+369053 car_idle_loop.wav https://freesound.org/s/369053/
+384213 Woman scream.wav https://freesound.org/s/384213/
+387225 Rainy Woods Ambience.wav https://freesound.org/s/387225/
+387927 Pencil Drawing on Paper - Closer Aspect https://freesound.org/s/387927/
+388314 Regency chimes 1 https://freesound.org/s/388314/
+388518 SlippersOnWoodenFloor.wav https://freesound.org/s/388518/
+389269 Tijera.wav https://freesound.org/s/389269/
+389604 tele_Ring.wav https://freesound.org/s/389604/
+389655 Eating cereal; close.wav https://freesound.org/s/389655/
+389658 Footsteps; running; wood; sneakers; consistently close.wav https://freesound.org/s/389658/
+394732 inhale https://freesound.org/s/394732/
+394754 Fireplace.wav https://freesound.org/s/394754/
+395207 cricketsDSC741.wav https://freesound.org/s/395207/
+396240 Welding_Electric Sparks.wav https://freesound.org/s/396240/
+397317 kids_WOAH.wav https://freesound.org/s/397317/
+398734 owl.wav https://freesound.org/s/398734/
+398746 creak - front door 03.wav https://freesound.org/s/398746/
+398960 KitchenFaucetOnWashingOff.flac https://freesound.org/s/398960/
+399761 Burp 8 https://freesound.org/s/399761/
+402443 Knocking Interior Room Door.wav https://freesound.org/s/402443/
+403057 hooray.wav https://freesound.org/s/403057/
+404497 Toilet Paper Ripping - Sound Pack https://freesound.org/s/404497/
+405112 WoodType_1_Footstep_LeatherBoot.wav https://freesound.org/s/405112/
+405140 Autumn leaves falling on forest floor, moderate wind (loopable) https://freesound.org/s/405140/
+406190 door heavy sliding open close hotel balcony door with rubber insulation cracking roomy roof acoustic with vent noise Gaza 2016.wav https://freesound.org/s/406190/
+406251 water - ice - glass cup - shaking ice (low cut at 196hz) 01.wav https://freesound.org/s/406251/
+406274 hit - wooden 08.wav https://freesound.org/s/406274/
+406428 Cutlery-003.wav https://freesound.org/s/406428/
+407010 Wind_Arctic_Storm_Breeze-004.wav https://freesound.org/s/407010/
+407839 coughing https://freesound.org/s/407839/
+410131 car revving muffler https://freesound.org/s/410131/
+410343 Roar.wav https://freesound.org/s/410343/
+410559 Old camera flash.wav https://freesound.org/s/410559/
+411059 Clapping.wav https://freesound.org/s/411059/
+411526 Car door open and close.wav https://freesound.org/s/411526/
+411761 Water Bubbles and Gurgles https://freesound.org/s/411761/
+411841 CAR PASSAGE - 1 https://freesound.org/s/411841/
+412858 Knocking three times.MP3 https://freesound.org/s/412858/
+412865 Opening and closing scissors.MP3 https://freesound.org/s/412865/
+413566 Refrigerator Hum https://freesound.org/s/413566/
+414260 windingOldAlarmClock.wav https://freesound.org/s/414260/
+418009 Dripping Faucet 2 https://freesound.org/s/418009/
+418274 Fire_Wood_Crackle_Dry.WAV https://freesound.org/s/418274/
+419931 Walk on a gravel.wav https://freesound.org/s/419931/
+420449 Barking 2.wav https://freesound.org/s/420449/
+421168 crowd.wav https://freesound.org/s/421168/
+422756 Footsteps_Stone_2.wav https://freesound.org/s/422756/
+425074 sea 01.wav https://freesound.org/s/425074/
+425158 Car engine start up running and turning off.wav https://freesound.org/s/425158/
+426021 Car Accident with Squeal and Crash https://freesound.org/s/426021/
+427085 Forest Birds singing https://freesound.org/s/427085/
+428904 camera flash sincroniced.mp3 https://freesound.org/s/428904/
+429181 Ambience : Nature South of France - 2 https://freesound.org/s/429181/
+433669 Keys Fumble.wav https://freesound.org/s/433669/
+433866 Cars - truck idling and revving.wav https://freesound.org/s/433866/

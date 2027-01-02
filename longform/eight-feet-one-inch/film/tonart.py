@@ -1,0 +1,3 @@
+# erlaubte Toene je Musikstueck (0=C ... 11=H): Glocken und Glitzern werden dahin verschoben
+_F={5,7,9,0,2}; _C={0,2,4,7,9}; _G={7,9,11,2,4}; _a={9,11,0,4,5}; _d={2,4,5,9,10}; _D={2,4,5,7,9,0}; _h={2,4,5,7,9,10,1}; _L={5,7,9,11,0,4,2}
+SC={**{k:_F for k in 'haus9 mama9 tasse9 herz9 geburt9 winzig9 papaw9 mamaw9 beidew9 warte9 hof9 gang9 vorfreude9 verkehrt9 lacht9 puppe9 puppes9 bauch9 erzaehl9 passt9 leise9 werden9 augen9 tanz9 platte9 ogerl9 marken9 kueche9 ende9'.split()},**{k:_a for k in 'taka9 samurai9 motte9 nacht9 oger9 held9 drohn9'.split()},**{k:_d for k in 'such9 mitter9 leer9 dunkel9'.split()},**{k:_G for k in 'du9 allein9 kitzel9'.split()},**dict(eis9=_C,versteck9=_D,mathe9=_h,coup9=_h,griff9={2,9},hammer9=_L)}

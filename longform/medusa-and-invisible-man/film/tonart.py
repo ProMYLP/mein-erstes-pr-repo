@@ -1,0 +1,3 @@
+# erlaubte Toene je Musikstueck (0=C ... 11=H): Glocken und Glitzern werden dahin verschoben
+_G={7,9,11,2,4}; _F={5,7,9,0,2}; _a={9,0,2,4,7}; _e={4,7,11,6,9}; _d={2,5,7,9,0}; _E={4,8,11}; _D={2,6,9}
+SC={**{k:_G for k in 'foto8 schal8 bleibt8 schlaf8 erzaehl8 umkehr8 neu8 ende8'.split()},**{k:_F for k in 'salon8 papa8 sonntag8 mehl8 boden8 gesicht8 wusste8 beide8 suppe8 bus8'.split()},**dict(find8=_e,plan8=_e,mama8=_E,kampf8=_E,held8=_D,perseus8=_D,raetsel8=_d,versteh8=_d,dunkel8=_d,waechter8=_d,insel8=_a,warte8={9,4},tuete8=_a,still8=_a,auge8={5,8,10,0,3},spiegel8={4,7,9,11,2},drohn8={4,11},schule8={0,2,4,7,9})}
