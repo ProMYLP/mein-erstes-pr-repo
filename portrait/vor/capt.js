@@ -1,0 +1,9 @@
+// Untertitel hochkant: hoechstens 3 Worte, das gesprochene Wort ist gelb, Zitate in der Farbe der Figur
+import {clamp,back} from './toon.js';
+const COL={mom:'#7fecff',yuki:'#cdbdff',oma:'#ff9ccb',dad:'#9ccbff',you:'#ff9a88',mam:'#8fe07a',pap:'#c9bfff',pep:'#f0a8ff',doc:'#8fd8ff',mann:'#c9bfff',theo:'#8fd8ff',mon:'#8fe07a'}; let C=null; const F='"Lilita One"', Y=1408;
+export function build(T,cc){ C=[]; for(const l of T.lines){ const Q=cc[l.id]||{}; const W=l.w.map((w,i)=>({s:w[0],a:w[1],b:w[2],c:Object.entries(Q).find(([k,v])=>k!=='key'&&v.some(([a,b])=>i>=a&&i<=(b??a)))?.[0]})).filter(w=>w.s); let g=[]; const flush=()=>{ if(g.length) C.push({w:g,a:g[0].a,id:l.id}); g=[]; };
+    for(const q of W){ const len=g.reduce((n,x)=>n+x.s.length+1,0)+q.s.length; if(g.length&&(len>15||g.length>=3)) flush(); g.push(q); if(/[.,?!]$/.test(q.s)) flush(); } flush(); }
+  C.forEach((c,i)=>{ const n=C[i+1],e=c.w[c.w.length-1].b; c.e=n?Math.min(n.a-.04,e+.45):e+.6; if(n&&n.a-e<.45) c.e=n.a-.04; }); return C; }
+export function draw(c,T,yy){ if(!C) return; const g=C.find(q=>T>=q.a-.04&&T<q.e); if(!g) return; c.save(); c.setTransform(1,0,0,1,0,0); const k=Math.min(1,.82+(T-g.a+.04)*2.6); let fs=100; c.font=`${fs}px ${F}`; const W1=()=>g.w.map(x=>c.measureText(x.s).width),sp=()=>c.measureText(' ').width*1.05; let ws=W1(),tw=ws.reduce((a,b)=>a+b,0)+sp()*(g.w.length-1); if(tw>880){ fs*=880/tw; c.font=`${fs}px ${F}`; ws=W1(); tw=ws.reduce((a,b)=>a+b,0)+sp()*(g.w.length-1); }
+  c.translate(540,yy||Y); c.scale(k,k); let x=-tw/2; c.textAlign='left'; c.textBaseline='middle'; c.lineJoin='round'; g.w.forEach((q,i)=>{ q.x=x; x+=ws[i]+sp(); }); c.strokeStyle='#1b1310'; c.lineWidth=fs*.24; for(const q of g.w){ c.strokeText(q.s,q.x,fs*.05); c.strokeText(q.s,q.x,0); } g.w.forEach((q,i)=>{ const n=g.w[i+1],on=T>=q.a-.03&&(!n||T<n.a-.03); c.fillStyle=on?'#ffd93b':COL[q.c]||'#fffaf0'; c.fillText(q.s,q.x,0); }); c.restore(); }
+export const list=()=>C;

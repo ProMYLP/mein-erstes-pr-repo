@@ -1,0 +1,94 @@
+// Short 14 "Your dad is DEATH. Your mom is MOTHER NATURE. Never clap." (Hochkant; Welt 1920x1080, sichtbar 607 breit bei Zoom 1)
+import {P,Y,K,D,sh,sfx,bed,F,Hd,katze,blt,blume,du,mama,papa,kt,gluehen,spriess,asche,flaeche,zweiF,sag,rahmen,herzen,kalender,dunkel,walk,idle,G,INK,TAU,W,H,sin,cos,abs,min,max,floor,PI,clamp,lerp,smooth,easeOut,easeIn,back,noise,rng,curve,oval,poly,ink,stroke,line,dot,shd} from './hilf_g.js';
+import {baby} from './cast_g.js';
+import * as A from './abo.js';
+const {txt,tag,pop,heart,shade,stamp}=K, L=lerp, C=clamp;
+const KU=o=>({bg:'kueche',lit:'morgen',...o}), HA=o=>({bg:'haus',...o}), FL=o=>({bg:'flur',lit:'ktag',...o}), NU=(a,b,o)=>({bg:null,back:c=>flaeche(c,a,b),...o}), ZW=(o={})=>({bg:null,back:c=>zweiF(c),...o}), KR=o=>({bg:'krankenhaus',lit:'kuehll',...o}), AU=o=>({bg:'aula',...o}), WO=o=>({bg:'wohnzimmer',lit:'home',...o});
+const KIN={aermel:'#f08a34',cuff:'#d26c1f'};
+const klappb=(c,x,y,s,t,rot=0)=>P.mit(c,x,y,s,rot,c=>{ ink(c,P.rr(-80,-110,160,220,8),'#8a5630',{lw:7}); ink(c,P.rr(-66,-90,132,190,3),'#fffdf4',{lw:4,sh:0}); ink(c,P.rr(-34,-122,68,28,6),'#c9d3da',{lw:4.6,sh:0}); txt(c,t,0,6,90,{col:'#e2392f',lw:0}); });
+const marke=(c,x,y,s,a,b,t)=>{ const k=C(t), z=k<.5?a:b, sy=abs(cos(k*PI)); c.save(); c.translate(x,y); c.scale(s,s*max(.04,sy)); ink(c,oval(0,0,104,104,0,.5,7010),'#d9a53a',{lw:9}); c.beginPath(); c.arc(0,0,84,0,TAU); c.lineWidth=5; c.strokeStyle='#8a5f1e'; c.stroke(); txt(c,z,0,4,z.length>4?48:62,{col:'#2a1a12',lw:0}); c.restore(); };
+const Hdk=(c,x,y,s,e,r)=>{ c.save(); c.translate(x,y); c.rotate(r||0); katze(c,0,190*s,s*.86,{pos:'sitz',eye:e,name:''}); c.restore(); };
+const unfall=(c,i)=>{ if(i===0){ ink(c,P.rr(-130,-130,260,270,14),'#dfe8ee',{lw:7}); ink(c,oval(0,20,92,92,0,.4,7021),'#7fb4d4',{lw:8}); Hdk(c,0,24,.62,'wide',G.t*2); } else if(i===1){ line(c,-170,150,170,150,10,'#7a4a2a'); for(let j=0;j<6;j++) line(c,-60,-150+j*20,40+30*sin(j),-60+j*24,4,'#8a8a96'); ink(c,P.rr(-60,20,170,120,16),'#e2564a',{lw:7}); Hdk(c,30,-50,.62,'wide',.3); } else { ink(c,poly([-150,-120],[150,-120],[150,120],[-150,120]),'#2b3b50',{lw:7}); ink(c,oval(-20,30,80,60,0,.4,7025),'#8fd0ea',{lw:7}); Hdk(c,-10,-30,.6,'half',-.1); dot(c,-50,66,12,'#ff8a3a'); } };
+// Familienbild: Mama links, Papa rechts, du vorne
+const fam=(c,q,o={})=>{ if(o.m!==0) mama(c,{x:775,y:1000,s:1.2,dir:.25,look:[.5,.35],mouth:'smile',...o.m}); if(o.p!==0) papa(c,{x:1152,y:1000,s:1.36,dir:-.25,look:[-.5,.35],mouth:'smile',...o.p}); if(o.d!==0) F(c,'autb',{x:962,y:1110,s:1.2,look:[0,.1],mouth:'flat',...o.d}); };
+// ================================================================ a1  Brot
+sh('a1',{bg:'p_haende',cam:[960,560,1.0,960,575,1.07],ease:'o'},()=>{});
+sfx('schale','a1',.4); bed('kueche_leise','a1','a2>0',.7); bed('voegel','a1','a3',.4); sfx('wuchs','a1',.35);
+sh('a1:2',KU({tr:['x',.1],cam:[960,600,1.3,960,640,1.55],ease:'s'}),(c,q)=>{ const t=q.t,g=q.on('a1:5'); kt(c,[],{aeste:0,auf:(c,ty)=>{ P.teller(c,960,ty+4,1.35); P.toast(c,960,ty-66+(g>0?-3*abs(sin(q.t*30)):0),1.12,-.03); if(g>0) gluehen(c,960,ty-62,200*C(g*2),.7,'170,240,110'); spriess(c,960,ty-70,g,{r:190}); const d=smooth(C(t/.6)); P.handK(c,L(700,902,d),L(150,ty-262,d),.72,'kind',{...KIN,rot:PI-.34,f:-1,krumm:.15}); }}); });
+sfx('plopp','a1:5',.5); sfx('glanz','a1:6',.5);
+sh('a1:10',KU({cam:[960,560,1.2,960,560,1.32]}),(c,q)=>{ kt(c,[['autb',960,1.3,{eye:'dot',look:[0,.9],mouth:'flat',L:[-90,-210],R:[90,-210]}]],{aeste:0,auf:(c,ty)=>{ P.teller(c,960,ty+8,.95); const z=noise(q.t*40,3)*9; P.toast(c,960+z,ty-42-abs(z),.7,z*.02); for(let i=0;i<3;i++) P.halm(c,926+i*34+z,ty-64,110*C(q.t*1.3-i*.15),.6,i); }}); });
+bed('uhrlauf','a1:10','a1:13',.4);
+sh('a1:13-.06',{bg:'v_weizen',cam:[330,690,1.5,900,560,1.02],ease:'s',shake:t=>t<.3?10*(1-t/.3):0},()=>{});
+sfx('schwung','a1:13-.1',.8); sfx('boing','a1:13',.7); sfx('tadaa','a1:14+.1',.6);
+// ================================================================ a2  Milch
+sh('a2',KU({cam:[960,600,1.3,960,640,1.55],ease:'s',tr:['push',.16,-1]}),(c,q)=>{ const g=q.on('a2:4'); kt(c,[],{aeste:0,auf:(c,ty)=>{ if(g<.5) P.milchg(c,960,ty+8,1.46); else P.kaese(c,960,ty+10,1.12); if(g>.3) asche(c,960,ty-80,g-.3,{r:190,n:20}); if(g>0&&g<.7){ c.save(); c.globalAlpha=.7*sin(C(g/.7)*PI); K.glow(c,960,ty-80,230,'150,146,160',1); c.restore(); } const d=smooth(C(q.t/.6)); P.handK(c,L(1240,1028,d),L(150,ty-338+(g>.4?-90*C((g-.4)*3):0),d),.72,'bleich',{...KIN,rot:PI+.32,f:1,krumm:.15}); }}); });
+sfx('asche','a2:4+.25',.7); sfx('stille_plopp','a2:4+.5',.7);
+sh('a2:8-.05',KU({cam:[960,560,1.0,960,570,1.08],hud:(c,q)=>tag(c,'AGED 12 YEARS',560,330,{k:pop(q.on('a2:11')-.02),fs:112,rot:.04,tx:640,ty:900})}),(c,q)=>{ const j=q.on('a2:11'); kt(c,[['pa',1150,1.36,{dir:-.4,look:[-.7,.5],mouth:'smile',L:[-90,-240],tilt:.04}],['autb',826,1.22,{eye:j>.25?'half':'dot',look:[.6,.7],mouth:'flat',L:[-80,-206],R:[96,-236]}]],{aeste:0,auf:(c,ty)=>{ P.feld(c,560,740,ty+6,L(240,420,C(q.t)),7,3,.9); P.kaese(c,1040,ty+12,1.0); }}); });
+sfx('ding','a2:11',.6);
+// ================================================================ a3  Mamas Hand, Papas Hand
+sh('a3',ZW({cam:[868,545,1.24,858,530,1.36],tr:['x',.14]}),(c,q)=>{ fam(c,q,{p:0,m:{look:[.7,.3]},d:{x:1000,look:[-.8,-.1],L:[-150,-352],R:[80,-190]}}); gluehen(c,820,690,130,.8,'170,250,120'); spriess(c,820,690,q.on('a3:2'),{r:150}); });
+sfx('glanz','a3:2',.4);
+sh('a3:7',NU('#c5ebf7','#d9f0c0',{cam:[960,620,1.12,960,500,1.0],ease:'s'}),(c,q)=>{ const g=q.on('a3:10'); c.fillStyle='#8fd06a'; c.fillRect(-300,860,2600,600); P.gras(c,560,1360,900,24,4,{d:34}); const k=g<0?.2*C(q.t):.2+.8*back(C(g/.45)); if(g>0) for(const [x,i] of [[700,1],[850,2],[1240,3]]) P.baumK(c,x,925,.7+1.1*C((g-.08*i)/.4),C((g-.08*i)/.4)); P.baumK(c,1120,930,.9+1.7*C(g/.4),k); mama(c,{x:810,y:960,s:1.1,dir:.3,look:[.7,.2],mouth:g>0?'grin':'smile',R:[150,-180+30*sin(q.t*4)],L:[-60,-196]}); spriess(c,1060,760,q.t,{r:180}); });
+sfx('plopp','a3:8',.4); sfx('wuchs','a3:10',.8);
+sh('a3:11-.05',ZW({cam:[1056,540,1.24,1068,520,1.36],tr:['push',.16,1]}),(c,q)=>{ fam(c,q,{m:0,p:{look:[-.7,.3]},d:{x:920,look:[.8,-.1],L:[-80,-190],R:[150,-352]}}); gluehen(c,1100,690,130,.55,'190,186,210'); asche(c,1100,690,q.on('a3:12'),{r:130}); });
+sfx('ping_traurig','a3:12',.4);
+sh('a3:18',NU('#aeb0c0','#c3bfc9',{cam:[960,560,1.0,960,560,1.08],hud:(c,q)=>txt(c,'GREW.',760,560,190,{k:pop(q.on('a3:21')-.02,.16),col:'#d9d5e4',rot:-.05})}),(c,q)=>{ c.fillStyle='#8c8894'; c.fillRect(-300,860,2600,600); const g=q.on('a3:20'); papa(c,{x:822,y:1000,s:1.42,dir:.3,look:[.7,.4],mouth:'flat',R:[170,-196],L:[-60,-230]}); P.topfB(c,1138,930,1.7,C(g/.5),'#ff8fb1'); asche(c,1138,730,g,{r:130}); });
+sfx('welken','a3:20+.1',.8); sfx('ping_traurig','a3:21',.5);
+// ================================================================ a4  die Regel
+sh('a4',HA({cam:[975,560,1.0,985,640,1.34],ease:'s',tr:['iris',.3]}),()=>{});
+bed('voegel','a4','a4:8',.6);
+sh('a4:8',KU({cam:[960,600,1.0,935,742,1.72],ease:'s'}),(c,q)=>{ P.kuehls(c,960,990,1.06,{k:q.on('a4:16')<0?0:q.on('a4:17')<0?C(q.on('a4:16')/.14):1+C(q.on('a4:17')/.14)}); });
+sfx('pinsel','a4:16',.8); sfx('stempel','a4:17',.8); bed('uhrlauf','a4:8','a4:16',.3);
+// ================================================================ c6  geboren
+sh('c6',KR({cam:[960,560,1.0,960,560,1.08],tr:['iris',.3],hud:(c,q)=>txt(c,'HELLO.',540,250,210,{k:pop(q.on('c6:4')+.02),rot:-.03})}),(c,q)=>{ mama(c,{x:775,y:1000,s:1.2,dir:.3,look:[.6,.5],eye:'happy',mouth:'grin',R:[110,-230]}); papa(c,{x:1152,y:1000,s:1.36,dir:-.3,look:[-.6,.5],mouth:'smile',L:[-110,-230]}); const k=back(C((q.on('c6:2')+.05)/.35)); if(k>0) baby(c,965,690,1.18*k,{rot:.06*sin(q.t*3)}); });
+sfx('baby_leise','c6:3',.7); sfx('tusch_klein','c6:4',.5);
+sh('c6:5',KR({cam:[960,580,1.0,940,600,1.14],ease:'s'}),(c,q)=>{ const g=q.on('c6:14'); P.stuhl(c,792,1000,1.6,{}); if(g>0) [[-150,-560,-.6],[-120,-420,-1.2],[-130,-300,-1.4],[60,-250,.4],[130,-230,1.2],[-30,-250,-.2],[-110,-600,.3],[110,-90,1.4],[-120,-120,-1.3]].forEach(([a,b,r],i)=>blt(c,792+a*.94,1000+b*.94,1.3*pop(g-i*.05,.25),r,i%3?'#6abf4e':'#8fd05a')); F(c,'arzt',{x:822,y:1000,s:1.3,sit:66,dir:.3,look:[.7,.2],mouth:g>.2?'o':'smile',eye:g>.2?'wide':'dot',R:[108,-232],L:[-60,-196]}); baby(c,1130,690,1.3,{h:{look:[-.6,.2]}}); line(c,1050,684,990,690,30); line(c,1050,684,990,690,20,'#ecbd94'); gluehen(c,985,690,100,.7,'170,240,110'); });
+sfx('wuchs','c6:14',.8); sfx('zoom','c6:16',.5);
+sh('c6:17',KR({cam:[960,540,1.12,960,540,1.42],ease:'s',tr:['push',.16,1],hud:(c,q)=>txt(c,'TICK.',540,240,200,{k:q.on('c6:24')<0?pop(q.t-.3):0,col:'#fff'})}),(c,q)=>{ const s=q.on('c6:25'); dunkel(c,.2,'20,30,40'); P.armuhr(c,960,520,180,{std:10.15,min:9,sek:s<0?floor(q.t*2)*5+30+min(1,(q.t*2%1)*6)*5:30+floor((q.t-max(0,s))*2)*5,riss:C(s*5)}); if(s>0) asche(c,960,540,s,{r:240,n:24}); });
+bed('uhrlauf_langsam','c6:17','c6:25',.8); sfx('glas_riss','c6:25+.05',.5);
+// ================================================================ c7  zehn Finger
+sh('c7',KR({cam:[960,560,1.12,960,550,1.2]}),(c,q)=>{ F(c,'arzt',{x:872,y:1050,s:1.6,mouth:'wavy',eye:'wide',look:[.3,.4],sweat:1,shiver:.6,R:[112,-236],L:[-60,-196]}); klappb(c,1106,650,1.24,'10',.05); });
+sfx('stift','c7',.7);
+sh('c7:4',{bg:'strand',lit:'heiss',cam:[960,560,1.0,960,560,1.1],tr:['page',.35],hud:(c,q)=>tag(c,'FOR 4 YEARS',540,250,{k:pop(q.on('c7:9')+.1),fs:130,rot:.04})},(c,q)=>{ ink(c,poly([700,330],[960,200],[1220,330]),'#e2392f',{lw:8}); line(c,960,220,960,900,13,'#8a5630'); for(const X of [830,960,1090]) line(c,960,206,X,330,6); ink(c,poly([700,860],[1160,860],[1240,640],[1200,626],[1120,820],[700,820]),'#5aa8e0',{lw:8}); F(c,'arzt',{x:980,y:930,s:1.2,sit:60,eye:'wide',mouth:'wavy',look:[0,.2],shiver:1,L:[-60,-196],R:[90,-250],holdR:c=>P.milchg(c,6,18,.5)}); });
+bed('meer','c7:4','w1',.8); sfx('ente','c7:8',.3);
+// ================================================================ w1  Abo
+sh('w1',ZW({cam:[960,560,1.0,960,560,1.07],tr:['push',.18,1]}),(c,q)=>{ const t=q.on('w1:0')-.42,d=t<0?easeIn(C((t+.34)/.34)):1,k=t>0?1:0; mama(c,{x:775,y:1000,s:1.2,dir:.2,look:[.5,.6],eye:k?'happy':'dot',mouth:k?'grin':'smile'}); papa(c,{x:1152,y:1000,s:1.36,dir:-.2,look:[-.5,.6],mouth:'smile',eye:k?'happy':'dot'}); F(c,'autb',{x:962,y:1000,s:1.06,look:[0,.9],eye:'dot',mouth:'flat',L:[-104,L(-400,-318,d)+A.pr(t)*8],R:[104,L(-400,-318,d)+A.pr(t)*8]}); A.knopf(c,962,704,.62,{k:pop(q.t+.06),press:A.pr(t),done:t>.06?t-.06:-1}); if(t>0){ for(let i=0;i<5;i++) blume(c,786+i*30,662-14*sin(i*1.7),(18+6*(i%2))*pop(t-.12-i*.06,.25),['#ff8fb1','#fff4d6','#ffd23f','#c79bff','#ff8fb1'][i],'#ffd84a',i); asche(c,1090,690,t-.1,{r:110,n:16}); } });
+sfx('klickabo','w1:0+.42',.6); sfx('wuchs','w1:0+.55',.35);
+sh('w1:7',ZW({cam:[960,520,1.2,960,500,1.42],ease:'s'}),(c,q)=>{ gluehen(c,745,640,170,.8,'170,250,120'); gluehen(c,1175,640,170,.7,'200,196,220'); F(c,'autb',{x:960,y:1130,s:1.6,look:[q.t%1.4<.7?-.8:.8,-.1],eye:'dot',mouth:'wavy',brow:-.4,L:[-128,-316],R:[128,-316]}); spriess(c,755,600,q.t,{r:120}); asche(c,1165,600,q.t,{r:120}); });
+sfx('glanz','w1:8',.4);
+// ================================================================ e3  die Katze
+sh('e3',WO({cam:[960,560,1.0,960,600,1.24],ease:'s',tr:['page',.35]}),(c,q)=>{ katze(c,960,960,1.5,{pos:'sitz',eye:q.on('e3:3')>0?'dot':'zu',look:[0,.1],mund:'smile',name:''}); });
+sfx('miau','e3:4',.7);
+sh('e3:5',WO({cam:[960,580,1.0,960,600,1.1],tr:['push',.18,1],hud:(c,q)=>marke(c,760,420,1.75*pop(q.on('e3:12')-.02),'NINE','NINE',0)}),(c,q)=>{ const k=back(C(q.on('e3:7')/.35)); c.save(); c.translate(1062,985); c.scale(.80,.80); c.translate(-960,-985); katze(c,960,830-20*k,.92*(.4+.6*k),{pos:'sitz',eye:'wide',look:[0,-.5],name:''}); ink(c,poly([740,760],[1180,760],[1160,980],[760,980]),'#c99a62',{lw:8}); ink(c,poly([740,760],[640,690],[700,650],[790,752]),'#b98850',{lw:7}); ink(c,poly([1180,760],[1280,690],[1220,650],[1130,752]),'#b98850',{lw:7}); txt(c,'FREE CAT',960,850,76,{col:'#5a3416',lw:0,font:K.F.brush}); c.restore(); F(c,'autk',{x:766,y:995,s:1.0,dir:.35,look:[.7,.1],mouth:'grin',eye:'happy',R:[90,-300],L:[-60,-300]}); });
+sfx('plopp','e3:7',.5); sfx('ding','e3:12',.6);
+sh('e4',NU('#e9dcc0','#cdb890',{cam:[960,540,1.0,960,540,1.05],tr:['push',.18,1],hud:(c,q)=>marke(c,540,1115,1.9,'NINE','SIX',C((q.on('e4:4')+.12)/.3))}),(c,q)=>{ [[815,190,-.06],[1106,300,.05],[822,430,.07]].forEach(([x,y,r],i)=>{ c.save(); c.translate(x,y); c.scale(.74,.66); rahmen(c,0,0,360,330,r,c=>{ c.fillStyle=['#bfe3f2','#f0dfb8','#cfc6e6'][i]; c.fillRect(-200,-190,400,380); c.save(); c.beginPath(); c.rect(-180,-165,360,330); c.clip(); unfall(c,i); c.restore(); },{k:pop(q.t-i*.22,.2),label:['LIFE 9','LIFE 8','LIFE 7'][i],fs:52}); c.restore(); }); });
+sfx('klick','e4',.5); sfx('klick','e4+.22',.5); sfx('klick','e4+.44',.5); sfx('ding_falsch','e4:4+.45',.35);
+sh('e5',WO({cam:[960,560,1.0,985,500,1.14],ease:'s',tr:['x',.14]}),(c,q)=>{ const w=sin(q.t*7)*.05*C(q.t/1.5); ink(c,P.rr(900,320,420,26,5),'#8a5630',{lw:7}); P.vase(c,1206,322,.62,1); c.save(); c.translate(1010,320); c.rotate(w); katze(c,0,0,.88,{pos:'sitz',look:[1,.0],eye:'half',name:'SIX'}); c.restore(); F(c,'aut',{x:810,y:1000,s:1.24,dir:.35,look:[.7,-.7],eye:'wide',mouth:'o',L:[-60,-196],R:[112,-320]}); });
+sfx('diele','e5:2',.4); bed('uhrlauf','e5:3','e5>.3',.4);
+sh('e5>.2',WO({cam:[960,560,1.0,960,560,1.0],shake:t=>t>.24&&t<.9?30*(1-(t-.24)/.66):0,fx:(c,q)=>{ if(q.t<.20){ c.fillStyle='#120c1a'; c.fillRect(-1500,-1500,5000,5000); } },hud:(c,q)=>txt(c,'CRASH',540,560,300,{k:q.t>.02?pop(q.t-.02,.10):0,rot:-.06,col:'#ffd23f',lw:44})}),(c,q)=>{ const t=q.t-.20,w=(R,x,y,k,sd)=>{ const Q=[]; for(let i=0;i<13;i++){ const u=i/13*6.283+sd,r=R*(1+.16*sin(i*2.7+sd*5)); Q.push([x+cos(u)*r*1.05,y+sin(u)*r*.72,R*(.42+.12*sin(i*1.9+sd*3))]); } Q.push([x,y,R*.82]); for(const [X,Y,r] of Q) dot(c,X,Y,r*k+11,'#1c1320'); for(const [X,Y,r] of Q) dot(c,X,Y,r*k,'#fff6e6'); for(const [X,Y,r] of Q.slice(0,7)) dot(c,X-r*.1,Y+r*.34,r*k*.72,'#eadbc6'); for(const [X,Y,r] of Q) dot(c,X-r*.14,Y-r*.18,r*k*.74,'#fff6e6'); };
+  if(t<0) return; const k=min(1,.35+t*5.5), aus=clamp(1-(t-.62)/.5); if(t>.05){ const s2=sin(t*26)*.35; c.save(); c.translate(1150,650-40*k); c.rotate(.5+s2); ink(c,curve([[-16,40],[-22,-20],[-6,-76],[18,-84],[14,-50],[22,-10],[16,40]],true,.5,.5,77),'#e8913a',{lw:8}); c.restore(); }
+  c.save(); c.globalAlpha=max(.0,min(1,aus+.0)); w(210*k,960,800,1,.4+t*.5); c.restore(); for(let i=0;i<11;i++){ const u=-2.95+i*.28,v=900+((i*337)%620),e=min(t,.62),x=960+cos(u)*v*e*.62,y=min(985,780+sin(u)*v*e*1.5+1500*t*t),r=(y<985?t:0)*9*(i%2?1:-1)+i; c.save(); c.translate(x,y); c.rotate(r); ink(c,poly([[-34,22],[4,-36],[38,18]]),i%3?'#5aa8e0':'#8fd0f5',{lw:6}); c.restore(); }  });
+sfx('glas_riss','e5>.2',.9); sfx('poltern','e5>.26',.8);
+sh('e6-.85',WO({cam:[960,560,1.05,960,560,1.13],hud:(c,q)=>marke(c,820,330,1.75*pop(q.t-.2),'SIX','FIVE',C((q.on('e6:0')+.1)/.3))}),(c,q)=>{ papa(c,{x:830,y:1040,s:1.52,dir:.2,look:[.6,.1],mouth:'flat',eye:'half',R:[160,-318],L:[-60,-196]}); const s=sin(q.t*3)*.05; katze(c,830+160*1.52,1040-318*1.52+18,.86,{pos:'haeng',eye:'wide',look:[0,0],rot:s,name:''}); asche(c,1080,600,q.t,{r:140}); });
+sfx('greifen','e6-.8',.6); sfx('ding_falsch','e6:0',.5);
+// ================================================================ f2  nie klatschen
+sh('f2',AU({cam:[960,560,1.0,960,560,1.1],tr:['x',.14]}),(c,q)=>{ F(c,'aut',{x:960,y:1020,s:1.5,mouth:'flat',look:[0,.4],L:[-122-10*sin(q.t*9),-262],R:[122+10*sin(q.t*9),-262]}); });
+sfx('buzzer','f2:3',.4);
+sh('f2:4',AU({cam:[960,580,1.0,960,600,1.08],tr:['push',.18,1]}),(c,q)=>{ [[0,846,940,.96],[8,1080,940,.96],[2,748,1000,1.08],[3,1180,1000,1.08]].forEach(([n,x,y,s],i)=>{ const a=abs(sin(q.t*12+i*.7))*56; F(c,'kk'+n,{x,y,s,mouth:'grin',eye:i%3?'happy':'dot',L:[-14-a,-276],R:[14+a,-276]}); }); F(c,'aut',{x:962,y:1040,s:1.2,mouth:'smile',eye:'half',L:[-62,-190],R:[96+22*sin(q.t*7),-352]}); });
+bed('applaus','f2:6','f2:13',.8);
+sh('f2:13',AU({cam:[960,560,1.0,960,560,1.08],tr:['x',.14],hud:(c,q)=>{ for(let i=0;i<4;i++) txt(c,i%2?'♪':'♫',170+i*250,300+36*sin(q.t*3+i),150,{k:pop(q.t-.1-i*.1),col:['#ffd23f','#8fe07a','#ff9ec4','#8fd8ff'][i],font:'"Patrick Hand"'}); }}),(c,q)=>{ [[4,850,950,1.0],[9,1070,950,1.0],[1,756,1010,1.12],[6,962,1020,1.14],[11,1168,1010,1.12]].forEach(([n,x,y,s],i)=>F(c,'kk'+n,{x,y,s,mouth:'open',talk:1,eye:'happy',bob:abs(sin(q.t*6+i*.3))*14,L:[-60,-210],R:[60,-210]})); });
+bed('kinder_singen','f2:13','f2:24',.6);
+sh('f2:24-.1',{bg:'schulhof',cam:[960,560,1.0,960,580,1.1],tr:['push',.18,1]},(c,q)=>{ line(c,812,1000,812,560,24); line(c,812,1000,812,560,13,'#8a5630'); c.save(); c.translate(826,430); c.rotate(-.04); c.scale(.56,.82); ink(c,P.rr(-220,-150,440,300,10),'#fffdf4',{lw:9}); txt(c,'CLAPPING',0,-84,92,{col:'#e2392f',lw:0}); txt(c,'SONG',0,2,92,{col:'#e2392f',lw:0}); txt(c,'IN PROGRESS',0,90,66,{col:'#2a1a12',lw:0}); c.restore(); F(c,'aut',{x:1112,y:1040,s:1.24,eye:'half',mouth:'flat',look:[-.3,.1],L:[-60,-190],R:[60,-190]}); });
+sfx('tuer_zu','f2:24',.6); bed('klatschen_dumpf','f2:26','a5',.7);
+// ================================================================ a5  niemand sagt warum
+sh('a5',KU({cam:[960,555,1.05,960,550,1.12],tr:['x',.14],hud:(c,q)=>{ sag(c,'NOPE.',270,300,{fs:104,k:pop(q.on('a5:3')),tx:60,ty:120}); sag(c,'NOPE.',800,190,{fs:104,k:pop(q.on('a5:3')-.18),tx:-30,ty:120}); }}),(c,q)=>{ const w=q.on('a5:2')>0?sin(q.t*11)*.5:0; fam(c,q,{m:{dir:w,look:[.5,.2],mouth:'flat'},p:{dir:-w,look:[-.5,.3],mouth:'flat'},d:{eye:'dot',look:[sin(q.t*3)*.8,.4],mouth:'flat',L:[-90,-220],R:[90,-220]}}); });
+sfx('plopp','a5:3',.4); sfx('plopp','a5:3+.18',.4);
+sh('a5:5',FL({cam:[960,560,1.0,960,550,1.16],ease:'s',tr:['x',.14]}),(c,q)=>{ dunkel(c,.35,'20,14,8'); const t=q.on('a5:8'), n=t>0?9:min(8,1+floor(q.t*7)); kalender(c,960,470,'NOVEMBER',String(n),1.62,-.03+(t<0?.05*sin(q.t*20):0),'#c8322a'); if(t>0){ c.save(); c.strokeStyle='#e2392f'; c.lineWidth=15; c.lineCap='round'; c.beginPath(); c.ellipse(960,552,158,126,-.1,-1.6,-1.6+TAU*C(t/.4)); c.stroke(); c.restore(); } });
+sfx('blatt','a5:6',.6); sfx('blatt','a5:7',.6); sfx('stift','a5:8',.7);
+sh('a5:11',{bg:'p_klatsch',cam:[960,540,1.0,960,560,1.2],ease:'s',tr:['x',.12],shake:t=>t<.3?10:1.5},()=>{});
+sfx('streich_tief','a5:11',.6); sfx('herzschlag','a5:13',.8); sfx('herzschlag','a5:15',.9); bed('uhrlauf','a5:11','a5>0',.4);
+// ================================================================ w2  volle Folge
+sh('w2',{bg:'p_klatsch',cam:[960,640,1.55,960,650,1.95],ease:'s',shake:t=>3+4*t},()=>{});
+sfx('herzschlag','w2',.9); sfx('herzschlag','w2:2',.9); sfx('herzschlag','w2:4',1);
+sh('w2:5',{bg:'p_haende',bgs:['film_gold'],tr:['push',.16,1],cam:[960,540,1.04,960,540,1.08],back:c=>shade(c,.55,'8,10,30'),hud:(c,q)=>A.ende(c,q.t,q.on('w2:9'),'film_gold',{zeit:'12:50'})},()=>{});
+sfx('karte_ende','w2:5',.7); sfx('tippen','w2:9',.7);

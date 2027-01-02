@@ -1,0 +1,3 @@
+# erlaubte Toene je Musikstueck (0=C ... 11=H): Glocken und Glitzern werden dahin verschoben
+_G={7,9,11,2,4}; _a={9,0,2,4,7}; _e={4,7,11,6,9}; _d={2,5,7,9,0}
+SC={**{k:_G for k in 'regel7 regelb7 nacht7 sorge7 mantel7 boot7 sitz7 sofa7 magnet7 buch7 theo7 theos7 leer7 warten7 reise7 mut7 dunkel7 haende7 knotenq7 raus7 steht7 knoten7 bruder7 decke7 brief7 busse7 rund7 bereit7 ende7 frage7'.split()},**dict(wald7=_e,walds7=_e,kappa7={2,4,7,9,11},huepf7={0,3,7,2,5},reiter7=_d,zurueck7=_d,sirene7=_a,orph7=_a,yaga7={9,0,4,11,2},sortier7={9,0,4,11,2},troll7={6,9,1,8,11},wolf7={4,7,11,2,9},doktor7={7,10,2,9,0},sack7={4,11,7},mann7={4,11,7})}
